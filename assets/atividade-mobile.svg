@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="1832" viewBox="0 0 420 916" role="img" font-family="Arial,Helvetica,sans-serif">
-<title>Últimos 12 meses no GitHub — 43 contribuições, 41 commits e 4 dias ativos. Pico em 13 mar com 30 contribuições.</title>
+<title>Últimos 12 meses no GitHub — 44 contribuições, 42 commits e 4 dias ativos. Pico em 13 mar com 30 contribuições.</title>
 <style>@media(prefers-reduced-motion:reduce){.snake{display:none}}</style>
 <defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#eff4ff" stop-opacity=".40"/><stop offset="1" stop-color="#e4e9ff" stop-opacity=".025"/></linearGradient></defs>
 <rect width="100%" height="100%" fill="#000"/>
 <path d="M22 1l376 0" stroke="#2a2a2a"/>
 <text x="22" y="42" fill="#fafafa" font-weight="bold" font-size="21" letter-spacing="-.6">Atividade no GitHub</text>
 <text x="398" y="41" fill="#b3b6bd" font-size="14" font-weight="400" text-anchor="end">Últimos 12 meses</text>
-<text x="85" y="106" font-size="44" text-anchor="middle" font-weight="bold" letter-spacing="-1.7" fill="white">43</text>
+<text x="85" y="106" font-size="44" text-anchor="middle" font-weight="bold" letter-spacing="-1.7" fill="white">44</text>
 <text x="85" y="134" fill="#b3b6bd" font-size="16" font-weight="400" text-anchor="middle">Contribuições</text>
-<text x="210" y="106" font-size="44" text-anchor="middle" font-weight="bold" letter-spacing="-1.7" fill="white">41</text>
+<text x="210" y="106" font-size="44" text-anchor="middle" font-weight="bold" letter-spacing="-1.7" fill="white">42</text>
 <text x="210" y="134" fill="#b3b6bd" font-size="16" font-weight="400" text-anchor="middle">Commits</text>
 <path d="M147 72l0 62" stroke="#2a2a2a"/>
 <text x="335" y="106" font-size="44" text-anchor="middle" font-weight="bold" letter-spacing="-1.7" fill="white">4</text>
@@ -18,8 +18,8 @@
 <path d="M22 289H398" stroke="#26282c" stroke-dasharray="3 6"/>
 <path d="M22 254H398" stroke="#26282c" stroke-dasharray="3 6"/>
 <path d="M22 219H398" stroke="#26282c" stroke-dasharray="3 6"/>
-<path d="M41 324.0L69 324.0L97 324.0L126 219.0L154 324.0L182 324.0L210 324.0L238 324.0L266 324.0L295 324.0L323 324.0L351 324.0L379 292.2V324H41Z" fill="url(#area)"/>
-<path d="M41 324.0L69 324.0L97 324.0L126 219.0L154 324.0L182 324.0L210 324.0L238 324.0L266 324.0L295 324.0L323 324.0L351 324.0L379 292.2" stroke-linejoin="round" fill="none" stroke="#eef1f5" stroke-width="2.3"/>
+<path d="M41 324.0L69 324.0L97 324.0L126 219.0L154 324.0L182 324.0L210 324.0L238 324.0L266 324.0L295 324.0L323 324.0L351 324.0L379 289.0V324H41Z" fill="url(#area)"/>
+<path d="M41 324.0L69 324.0L97 324.0L126 219.0L154 324.0L182 324.0L210 324.0L238 324.0L266 324.0L295 324.0L323 324.0L351 324.0L379 289.0" stroke-linejoin="round" fill="none" stroke="#eef1f5" stroke-width="2.3"/>
 <circle cx="41" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
 <text x="41" y="353" fill="#b3b6bd" font-size="14" font-weight="400" text-anchor="middle">dez/25</text>
 <circle cx="69" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
@@ -39,8 +39,8 @@
 <circle cx="323" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
 <text x="323" y="353" fill="#b3b6bd" font-size="14" font-weight="400" text-anchor="middle">out</text>
 <circle cx="351" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
-<circle cx="379" cy="292.1818181818182" r="10" fill="#fff" opacity=".12"/><circle cx="379" cy="292.1818181818182" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>
-<text x="379" y="278.1818181818182" font-family="Consolas,'Liberation Mono',monospace" font-size="16" text-anchor="middle" fill="#ededef">10</text>
+<circle cx="379" cy="289" r="10" fill="#fff" opacity=".12"/><circle cx="379" cy="289" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>
+<text x="379" y="275" font-family="Consolas,'Liberation Mono',monospace" font-size="16" text-anchor="middle" fill="#ededef">11</text>
 <text x="379" y="353" fill="#b3b6bd" font-size="14" font-weight="400" text-anchor="middle">dez/26</text>
 <rect x="22.0" y="376.0" width="5.5" height="5.5" rx="1" fill="#191b1e"/>
 <rect x="22.0" y="383.1" width="5.5" height="5.5" rx="1" fill="#191b1e"/>

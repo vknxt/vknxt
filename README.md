@@ -12,6 +12,8 @@
     <img src="assets/atividade.svg" width="100%" alt="Atividade no GitHub nos últimos 12 meses, contribuições por mês, linguagens, sequências e recordes">
   </picture>
   <picture>
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 580px)" srcset="assets/tecnologias-fixas-mobile.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/tecnologias-fixas.svg">
     <source media="(max-width: 580px)" srcset="assets/tecnologias-mobile.svg">
     <img src="assets/tecnologias.svg" width="100%" alt="Linguagens, ferramentas e bibliotecas detectadas nos repositórios públicos de VK">
   </picture>

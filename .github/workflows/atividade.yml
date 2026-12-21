@@ -22,7 +22,7 @@ jobs:
         run: |
           git add -- assets/atividade.svg assets/atividade-mobile.svg assets/atividade-fixa.svg assets/atividade-fixa-mobile.svg
           git add -- assets/topo.svg assets/topo-mobile.svg assets/topo-fixo.svg assets/topo-fixo-mobile.svg
-          git add -- assets/tecnologias.svg assets/tecnologias-mobile.svg
+          git add -- assets/tecnologias.svg assets/tecnologias-mobile.svg assets/tecnologias-fixas.svg assets/tecnologias-fixas-mobile.svg
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

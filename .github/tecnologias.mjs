@@ -84,7 +84,41 @@ const accents = new Map(Object.entries({
   'Three.js':'#d2d6db', 'GitHub Actions':'#4294ff'
 }))
 
-export function technologyPanel(list, small) {
+// A luz percorre as diagonais da grade. O pulso, o zoom e o reflexo
+// usam o mesmo relógio, sem mover o nome da tecnologia.
+function illuminate(mark, { index, accent, cx, cy, bounds, phase, strength }) {
+  const repeat = `begin="-${(phase*7).toFixed(4)}s" dur="7s" repeatCount="indefinite"`
+  const pulse = `keyTimes="0;.17;.44;1" calcMode="spline" keySplines=".4 0 .25 1;.4 0 .25 1;0 0 1 1" ${repeat}`
+  return `<defs>
+      <radialGradient id="light${index}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${cx*1.55}">
+        <stop stop-color="${accent}"/><stop offset=".36" stop-color="${accent}" stop-opacity=".75"/>
+        <stop offset="1" stop-color="${accent}" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="rim${index}">
+        <stop stop-color="${accent}"/><stop offset=".75" stop-color="${accent}" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="shape${index}" mask-type="alpha" maskUnits="userSpaceOnUse" x="-30" y="-30" width="60" height="60">
+        <use xlink:href="#mark${index}"/>
+      </mask>
+    </defs>
+    <g class="shine" opacity="0">
+      <animate attributeName="opacity" values="0;1;0;0" ${pulse}/>
+      <rect ${bounds} fill="url(#light${index})" fill-opacity="${strength}" stroke="url(#rim${index})" stroke-width="1.6"/>
+    </g>
+    <g transform="translate(${cx} ${cy})">
+      <g class="zoom">
+        <animateTransform attributeName="transform" type="scale" values="1;1.12;1;1" ${pulse}/>
+        <g id="mark${index}">${mark}</g>
+        <g class="shine" mask="url(#shape${index})">
+          <rect x="-17" y="-30" width="34" height="60" fill="url(#gleam)" transform="skewX(-20)">
+            <animate attributeName="x" values="-70;-70;38;38" keyTimes="0;.08;.28;1" ${repeat}/>
+          </rect>
+        </g>
+      </g>
+    </g>`
+}
+
+export function technologyPanel(list, small, animated=true) {
   const width = small?420:920, margin = small?22:44
   const cols = small?2:4
   const rows = Math.ceil(list.length/cols)
@@ -94,6 +128,10 @@ export function technologyPanel(list, small) {
   const top = small?60:73
   const height = top+rows*(tileHeight+gap)+(small?16:22)
   const gradients = []
+  if (animated) gradients.push(`<linearGradient id="gleam">
+    <stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white" stop-opacity=".5"/>
+    <stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>`)
+  const bounds = `width="${tileWidth}" height="${tileHeight}" rx="13"`
   const tiles = list.map(({name,color},index)=>{
     const row = Math.floor(index/cols)
     const x = margin+(index%cols)*(tileWidth+gap)
@@ -108,15 +146,22 @@ export function technologyPanel(list, small) {
     gradients.push(`<radialGradient id="aura${index}" cx=".16" cy=".45" r=".78">
       <stop stop-color="${accent}" stop-opacity=".23"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/>
     </radialGradient>`)
+    const phase = (1.17-(row+index%cols)/(rows+cols-1))%1
+    // Preserva o contraste nas marcas com fundo transparente e traços finos.
+    const strength = ['Node.js','React','GitHub Actions','Batchfile'].includes(name) ? .32 : .66
+    const symbol = animated
+      ? illuminate(icon(name,color,0,0,size,'tool'+index), { index, accent, cx:iconX, cy:tileHeight/2, bounds, phase, strength })
+      : icon(name,color,iconX,tileHeight/2,size,'tool'+index)
     return `<g transform="translate(${x} ${y})">
-      <rect width="${tileWidth}" height="${tileHeight}" rx="13" fill="#0a0b0d" stroke="url(#edge)"/>
-      <rect width="${tileWidth}" height="${tileHeight}" rx="13" fill="url(#aura${index})" stroke="${accent}" stroke-opacity=".16"/>
-      ${icon(name,color,iconX,tileHeight/2,size,'tool'+index)}
+      <rect ${bounds} fill="#0a0b0d" stroke="url(#edge)"/>
+      <rect ${bounds} fill="url(#aura${index})" stroke="${accent}" stroke-opacity=".16"/>
+      ${symbol}
       <text x="${textX}" y="${tileHeight/2+font*.34}" font-size="${font}" font-weight="600" fill="#f4f5f7"${fit}>${xml(name)}</text>
     </g>`
   })
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width*2}" height="${height*2}" viewBox="0 0 ${width} ${height}" role="img" font-family="Arial,Helvetica,sans-serif" fill="white">
 <title>Tecnologias — ${list.map(item=>xml(item.name)).join(', ')}</title>
+<style>@media(prefers-reduced-motion:reduce){.shine{display:none}.zoom{transform:none!important}}</style>
 <rect width="100%" height="100%" fill="#000"/>
 <defs><linearGradient id="edge" x2="0" y2="1"><stop stop-color="#373b42"/><stop offset="1" stop-color="#16181b"/></linearGradient>
 ${gradients.join('\n')}</defs>
@@ -131,5 +176,6 @@ export function writeTechnologies(languages, tools) {
   for (const small of [false,true]) {
     const suffix = small ? '-mobile.svg' : '.svg'
     writeFileSync('assets/tecnologias'+suffix,technologyPanel(list,small))
+    writeFileSync('assets/tecnologias-fixas'+suffix,technologyPanel(list,small,false))
   }
 }

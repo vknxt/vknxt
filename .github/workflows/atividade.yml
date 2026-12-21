@@ -14,16 +14,16 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-      - name: Consultar o calendário e publicar apenas se os números mudarem
+      - name: Consultar estatísticas públicas
         env:
           GH_TOKEN: ${{ github.token }}
+        run: node .github/atividade.mjs
+      - name: Publicar as duas versões se os dados mudarem
         run: |
-          node .github/atividade.mjs
-          if ! git diff --quiet -- assets/atividade.svg; then
-            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/assets/atividade.svg" \
-              -f message='Atualiza atividade do GitHub' \
-              -f sha="$(git rev-parse HEAD:assets/atividade.svg)" \
-              -f content="$(base64 -w0 assets/atividade.svg)" --silent
+          git add -- assets/atividade.svg assets/atividade-mobile.svg
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Atualiza estatísticas e gráficos do perfil'
+            git push origin HEAD:main
           fi

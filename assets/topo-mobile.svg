@@ -1,17 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="364" viewBox="160 0 560 182" role="img" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" fill="white">
-<title>VK — Full Stack Developer · Java, Kotlin e JavaScript</title><rect width="880" height="100%" fill="#000"/>
-<style>.fixed{display:none}@media(prefers-reduced-motion:reduce){.typing{display:none}.fixed{display:inline}}</style>
-<text x="437" y="100" font-size="92" font-weight="bold" letter-spacing="-2">VK</text>
-<g font-family="Consolas, 'Liberation Mono',monospace" font-size="28" fill="#e7e7e7">
-<text class="fixed" x="440" y="145">Full Stack Developer</text>
-<clipPath id="line0"><rect x="269" y="114" width="342" height="44"><animate attributeName="width" calcMode="discrete" dur="13.5s" repeatCount="indefinite" keyTimes="0.00000;0.27200;0.27400;0.27600;0.27800;0.28000;0.28200;0.28400;0.28600;0.28800;0.29000;0.29200;0.29400;0.29600;0.29800;0.30000;0.30200;0.30400;0.30600;0.30800;0.31000;1.00000" values="341;324;307;290;273;256;239;222;205;188;171;154;137;120;103;86;69;52;35;18;0;341"/></rect></clipPath>
-<g class="typing" clip-path="url(#line0)"><text x="440" y="145" textLength="340" lengthAdjust="spacingAndGlyphs">Full Stack Developer</text></g>
-<rect class="typing" width="3" height="28" y="123" x="-5" fill="#fff"><animate attributeName="x" calcMode="discrete" dur="13.5s" repeatCount="indefinite" keyTimes="0.00000;0.27200;0.27400;0.27600;0.27800;0.28000;0.28200;0.28400;0.28600;0.28800;0.29000;0.29200;0.29400;0.29600;0.29800;0.30000;0.30200;0.30400;0.30600;0.30800;0.31000;1.00000" values="612;595;578;561;544;527;510;493;476;459;442;425;408;391;374;357;340;323;306;289;-5;612"/></rect>
-<clipPath id="line1"><rect x="218" y="114" width="0" height="44"><animate attributeName="width" calcMode="discrete" dur="13.5s" repeatCount="indefinite" keyTimes="0.00000;0.37949;0.38564;0.39179;0.39795;0.40410;0.41026;0.41641;0.42256;0.42872;0.43487;0.44103;0.44718;0.45333;0.45949;0.46564;0.47179;0.47795;0.48410;0.49026;0.49641;0.50256;0.50872;0.51487;0.52103;0.52718;0.53333;0.60487;0.60641;0.60795;0.60949;0.61103;0.61256;0.61410;0.61564;0.61718;0.61872;0.62026;0.62179;0.62333;0.62487;0.62641;0.62795;0.62949;0.63103;0.63256;0.63410;0.63564;0.63718;0.63872;0.64026;0.64179;0.64333;1.00000" values="0;18;35;52;69;86;103;120;137;154;171;188;205;222;239;256;273;290;307;324;341;358;375;392;409;426;443;426;409;392;375;358;341;324;307;290;273;256;239;222;205;188;171;154;137;120;103;86;69;52;35;18;0;0"/></rect></clipPath>
-<g class="typing" clip-path="url(#line1)"><text x="440" y="145" textLength="442" lengthAdjust="spacingAndGlyphs">Java | Kotlin | JavaScript</text></g>
-<rect class="typing" width="3" height="28" y="123" x="-5" fill="#fff"><animate attributeName="x" calcMode="discrete" dur="13.5s" repeatCount="indefinite" keyTimes="0.00000;0.37949;0.38564;0.39179;0.39795;0.40410;0.41026;0.41641;0.42256;0.42872;0.43487;0.44103;0.44718;0.45333;0.45949;0.46564;0.47179;0.47795;0.48410;0.49026;0.49641;0.50256;0.50872;0.51487;0.52103;0.52718;0.53333;0.60487;0.60641;0.60795;0.60949;0.61103;0.61256;0.61410;0.61564;0.61718;0.61872;0.62026;0.62179;0.62333;0.62487;0.62641;0.62795;0.62949;0.63103;0.63256;0.63410;0.63564;0.63718;0.63872;0.64026;0.64179;0.64333;1.00000" values="-5;238;255;272;289;306;323;340;357;374;391;408;425;442;459;476;493;510;527;544;561;578;595;612;629;646;663;646;629;612;595;578;561;544;527;510;493;476;459;442;425;408;391;374;357;340;323;306;289;272;255;238;-5;-5"/></rect>
-<clipPath id="line2"><rect x="277.5" y="114" width="0" height="44"><animate attributeName="width" calcMode="discrete" dur="13.5s" repeatCount="indefinite" keyTimes="0.00000;0.71509;0.72351;0.73193;0.74035;0.74877;0.75719;0.76561;0.77404;0.78246;0.79088;0.79930;0.80772;0.81614;0.82456;0.83298;0.84140;0.84982;0.85825;0.86667;0.93877;0.94088;0.94298;0.94509;0.94719;0.94930;0.95140;0.95351;0.95561;0.95772;0.95982;0.96193;0.96404;0.96614;0.96825;0.97035;0.97246;0.97456;0.97667;1.00000" values="0;18;35;52;69;86;103;120;137;154;171;188;205;222;239;256;273;290;307;324;307;290;273;256;239;222;205;188;171;154;137;120;103;86;69;52;35;18;0;0"/></rect></clipPath>
-<g class="typing" clip-path="url(#line2)"><text x="440" y="145" textLength="323" lengthAdjust="spacingAndGlyphs">Welcome to my world</text></g>
-<rect class="typing" width="3" height="28" y="123" x="-5" fill="#fff"><animate attributeName="x" calcMode="discrete" dur="13.5s" repeatCount="indefinite" keyTimes="0.00000;0.71509;0.72351;0.73193;0.74035;0.74877;0.75719;0.76561;0.77404;0.78246;0.79088;0.79930;0.80772;0.81614;0.82456;0.83298;0.84140;0.84982;0.85825;0.86667;0.93877;0.94088;0.94298;0.94509;0.94719;0.94930;0.95140;0.95351;0.95561;0.95772;0.95982;0.96193;0.96404;0.96614;0.96825;0.97035;0.97246;0.97456;0.97667;1.00000" values="-5;297.5;314.5;331.5;348.5;365.5;382.5;399.5;416.5;433.5;450.5;467.5;484.5;501.5;518.5;535.5;552.5;569.5;586.5;603.5;586.5;569.5;552.5;535.5;518.5;501.5;484.5;467.5;450.5;433.5;416.5;399.5;382.5;365.5;348.5;331.5;314.5;297.5;-5;-5"/></rect>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="356" viewBox="0 0 420 178" role="img" font-family="Arial,Helvetica,sans-serif" fill="white">
+<title>VK — Full Stack Developer</title>
+<rect width="100%" height="100%" fill="#000"/>
+<defs>
+ <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#fafafa"/><stop offset="1" stop-color="#bfc3c9"/></linearGradient>
+ <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="0" x2="375"><stop stop-color="#585c64"/><stop offset=".38" stop-color="#e4e8ef"/><stop offset=".81" stop-color="#595c64"/><stop offset="1" stop-opacity="0"/></linearGradient>
+ <g id="wave" fill="none" stroke="url(#wire)" stroke-width="1.6">
+<path d="M-18 34C79 -66 139 246 214 104S320 93 375 96" stroke-opacity="0.29"/>
+<path d="M-18 38C79 -58 139 241 214 101S320 95 375 96" stroke-opacity="0.29"/>
+<path d="M-18 41C79 -50 139 235 214 98S320 96 375 97" stroke-opacity="0.29"/>
+<path d="M-18 45C79 -42 139 230 214 95S320 98 375 97" stroke-opacity="0.30"/>
+<path d="M-18 49C79 -34 139 225 214 93S320 99 375 98" stroke-opacity="0.31"/>
+<path d="M-18 53C79 -26 139 220 214 90S320 101 375 98" stroke-opacity="0.33"/>
+<path d="M-18 56C79 -18 139 214 214 87S320 102 375 98" stroke-opacity="0.36"/>
+<path d="M-18 60C79 -10 139 209 214 85S320 104 375 99" stroke-opacity="0.40"/>
+<path d="M-18 64C79 -2 139 204 214 83S320 105 375 99" stroke-opacity="0.45"/>
+<path d="M-18 68C79 6 139 199 214 81S320 107 375 100" stroke-opacity="0.50"/>
+<path d="M-18 71C79 15 139 193 214 79S320 108 375 100" stroke-opacity="0.56"/>
+<path d="M-18 75C79 23 139 188 214 77S320 110 375 100" stroke-opacity="0.63"/>
+<path d="M-18 79C79 31 139 183 214 76S320 111 375 101" stroke-opacity="0.69"/>
+<path d="M-18 83C79 39 139 178 214 75S320 113 375 101" stroke-opacity="0.76"/>
+<path d="M-18 86C79 47 139 172 214 74S320 114 375 102" stroke-opacity="0.82"/>
+<path d="M-18 90C79 55 139 167 214 73S320 116 375 102" stroke-opacity="0.87"/>
+<path d="M-18 94C79 63 139 162 214 73S320 117 375 102" stroke-opacity="0.92"/>
+<path d="M-18 98C79 71 139 157 214 73S320 119 375 103" stroke-opacity="0.95"/>
+<path d="M-18 101C79 79 139 151 214 73S320 120 375 103" stroke-opacity="0.97"/>
+<path d="M-18 105C79 87 139 146 214 74S320 122 375 104" stroke-opacity="0.98"/>
+<path d="M-18 109C79 95 139 141 214 75S320 124 375 104" stroke-opacity="0.97"/>
+<path d="M-18 112C79 103 139 135 214 76S320 125 375 104" stroke-opacity="0.95"/>
+<path d="M-18 116C79 111 139 130 214 78S320 127 375 105" stroke-opacity="0.92"/>
+<path d="M-18 120C79 119 139 125 214 80S320 128 375 105" stroke-opacity="0.87"/>
+<path d="M-18 124C79 127 139 120 214 82S320 130 375 105" stroke-opacity="0.82"/>
+<path d="M-18 127C79 135 139 114 214 84S320 131 375 106" stroke-opacity="0.76"/>
+<path d="M-18 131C79 143 139 109 214 87S320 133 375 106" stroke-opacity="0.69"/>
+<path d="M-18 135C79 151 139 104 214 90S320 134 375 107" stroke-opacity="0.63"/>
+<path d="M-18 139C79 159 139 99 214 93S320 136 375 107" stroke-opacity="0.56"/>
+<path d="M-18 142C79 168 139 93 214 96S320 137 375 107" stroke-opacity="0.50"/>
+<path d="M-18 146C79 176 139 88 214 100S320 139 375 108" stroke-opacity="0.45"/>
+<path d="M-18 150C79 184 139 83 214 104S320 140 375 108" stroke-opacity="0.40"/>
+<path d="M-18 154C79 192 139 78 214 108S320 142 375 109" stroke-opacity="0.36"/>
+<path d="M-18 157C79 200 139 72 214 112S320 143 375 109" stroke-opacity="0.33"/>
+<path d="M-18 161C79 208 139 67 214 116S320 145 375 109" stroke-opacity="0.31"/>
+<path d="M-18 165C79 216 139 62 214 121S320 146 375 110" stroke-opacity="0.30"/>
+<path d="M-18 169C79 224 139 57 214 125S320 148 375 110" stroke-opacity="0.29"/>
+<path d="M-18 172C79 232 139 51 214 129S320 149 375 111" stroke-opacity="0.29"/>
+<path d="M-18 176C79 240 139 46 214 134S320 151 375 111" stroke-opacity="0.29"/>
+ </g>
+ <clipPath id="reveal"><rect class="type" x="103" y="125" width="214" height="25"/></clipPath>
+</defs>
+<style>
+@media(prefers-reduced-motion:no-preference){
+ .motion{animation:arrive .95s cubic-bezier(.18,.7,.15,1) both}
+ .type{animation:letters 1.25s steps(20,end) .12s both}
+ .cursor{animation:travel 1.25s steps(20,end) .12s both,blink .7s steps(2,end) 1.4s 4}
+ @keyframes arrive{from{opacity:.1;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes letters{from{width:0}to{width:214px}}
+ @keyframes travel{from{transform:translateX(-210px)}to{transform:translateX(0)}}
+ @keyframes blink{50%{opacity:0}}
+}
+</style>
+<g class="motion">
+<use xlink:href="#wave" transform="translate(0 6) scale(.395 .67)"/>
+<use xlink:href="#wave" transform="translate(420 137) scale(-.395 -.67)"/>
+<g transform="translate(210 37) scale(0.69)">
+ <path fill="url(#silver)" d="M-98 0H-70L-46 62L-22 0H5L-32 90H-60ZM13 0H37V36L70 0H103L61 44L105 90H71L37 52V90H13Z"/>
+ </g>
 </g>
+<text x="210" y="142" text-anchor="middle" clip-path="url(#reveal)" font-family="Consolas,'Liberation Mono',monospace" font-size="17" textLength="210" lengthAdjust="spacingAndGlyphs" fill="#e0e3e7">Full Stack Developer</text>
+<rect class="cursor" width="2" height="17" x="319" y="128" fill="#eee"/>
 </svg>

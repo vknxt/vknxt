@@ -41,13 +41,13 @@ do {
 const { totalContributions: total, weeks } = collection.contributionCalendar
 const days = weeks.flatMap(w => w.contributionDays)
 const active = days.filter(d => d.contributionCount)
-if (days.length < 360 || !active.length || days.reduce((s,d) => s+d.contributionCount, 0) !== total)
+if (days.length < 360 || days.reduce((s,d) => s+d.contributionCount, 0) !== total)
   throw new Error('Calendário incompleto')
 
 const months = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']
 const month = date => months[Number(date.slice(5,7))-1]
 const shortDate = date => Number(date.slice(8)) + ' ' + month(date)
-const peak = active.reduce((a,b) => b.contributionCount > a.contributionCount ? b : a)
+const peak = days.reduce((a,b) => b.contributionCount > a.contributionCount ? b : a)
 let longest = 0, streak = 0
 const monthly = new Map()
 for (const day of days) {
@@ -71,105 +71,143 @@ const line = (x,y,w,h=0) => `<path d="M${x} ${y}l${w} ${h}" stroke="#2a2a2a"/>`
 const icon = (x,y,shape) => `<g transform="translate(${x} ${y})" stroke="#efefef" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${shape}"/></g>`
 const trophy = 'M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v5m-5 1h10'
 const flame = 'M10 2c0 7-6 8-6 13a8 8 0 0 0 16 0c0-4-2-6-3-7 0 3-2 4-2 4 1-5-3-9-5-10Zm1 11c-1 3-3 4-2 7a3.6 3.6 0 0 0 7-1c0-2-2-4-2-4s0 2-1 2z'
-const trend = 'M2 18l6-7 5 4 9-10m-7 0h7v7'
-const code = 'M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18'
-const timeline = 'M2 13h5l3-9 4 16 3-10 2 3h3'
+// Mantém a soma dos percentuais em 100,0%, inclusive após o arredondamento.
+const shares = segment.map(({bytes: n}) => 1000*n/bytes)
+const rounded = shares.map(Math.floor)
+const leftovers = 1000-rounded.reduce((a,b) => a+b,0)
+shares.map((v,i) => ({ i, fraction:v-rounded[i] }))
+  .sort((a,b) => b.fraction-a.fraction)
+  .slice(0,leftovers).forEach(({i}) => rounded[i]++)
+
+const calendarIcon = 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1'
+const bracketIcon = 'M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18'
+const mono = "Consolas,'Liberation Mono',monospace"
+const units = n => number(n)+(n===1?' dia':' dias')
+const title = (x,y,text,mobile) => `<text x="${x}" y="${y}" fill="#fafafa" font-weight="bold" font-size="${mobile?21:24}" letter-spacing="-.6">${escape(text)}</text>`
 
 function report(mobile) {
-  const width = mobile ? 420 : 880
-  const margin = mobile ? 20 : 38
+  const width = mobile ? 420 : 920
+  const margin = mobile ? 22 : 44
   const inner = width - 2*margin
+  const right = width-margin
   const out = []
   const add = (...items) => out.push(...items)
-  const heading = (x,y,d,title) => add(icon(x,y-18,d), label(x+35,y,title,20,'white',700))
-  heading(margin,43,trend,'Estatísticas do GitHub')
-  add(label(width-margin,43,'Últimos 12 meses',mobile ? 13 : 16,'#aaa',400,'end'))
-  const cell = inner/3
+  const divider = y => line(margin,y,inner)
+  const sub = '#b3b6bd'
+  const num = (x,y,value,size,align='start') =>
+    `<text x="${x}" y="${y}" font-family="${mono}" font-size="${size}" text-anchor="${align}" fill="#ededef">${escape(value)}</text>`
+
+  add(divider(1),title(margin,mobile?42:49,'Atividade no GitHub',mobile),
+      label(right,mobile?41:48,'Últimos 12 meses',mobile?14:17,sub,400,'end'))
+
   const stats = [[total,'Contribuições'],[collection.totalCommitContributions,'Commits'],[active.length,'Dias ativos']]
-  stats.forEach(([n,title],i) => {
-    const x = Math.round(margin + cell*(i+.5))
-    add(label(x,110,number(n),mobile?40:48,'white',700,'middle'),
-        label(x,140,title,mobile?16:19,'#c6c6c6',400,'middle'))
-    if (i) add(line(Math.round(margin+i*cell),76,0,64))
-  })
-  add(line(margin,169,inner))
-  const records = [[flame,'Sequência atual',streak],[trophy,'Maior sequência',longest]]
-  records.forEach(([shape,title,n],i) => {
-    const x = margin + i*inner/2
-    const part = n === 1 ? ' dia' : ' dias'
-    if (mobile) add(icon(x+4,189,shape),label(x+36,207,title,15),label(x+36,235,n+part,21,'white',700))
-    else add(icon(x+16,190,shape),label(x+52,208,title,18),label(x+inner/2-18,208,n+part,20,'white',700,'end'))
-  })
-  add(line(width/2,189,0,mobile?49:24))
-  const langY = mobile ? 299 : 276
-  add(line(margin,langY-44,inner))
-  heading(margin,langY,code,'Linguagens mais usadas')
-  add(`<clipPath id="bar"><rect x="${margin}" y="${langY+22}" width="${inner}" height="14" rx="7"/></clipPath><g clip-path="url(#bar)">`)
-  let offset = 0
-  const legend = []
-  segment.forEach(({name,color,bytes: count},i) => {
-    const tint = /^#[0-9a-f]{6}$/i.test(color) ? color : '#aaa'
-    const ratio = count / bytes
-    const w = inner*ratio
-    add(`<rect x="${(margin+offset).toFixed(2)}" y="${langY+22}" width="${(w+.3).toFixed(2)}" height="14" fill="${tint}"/>`)
-    offset += w
-    const x = mobile ? margin + (i%2)*196 : margin + [0,227,408,642][i]
-    const y = langY+69+(mobile?Math.floor(i/2)*30:0)
-    const percent = (ratio*100).toFixed(1).replace('.',',')+'%'
-    legend.push(`<circle cx="${x+6}" cy="${y-5}" r="6" fill="${tint}"/>`,
-      label(x+21,y,name+'  '+percent,mobile?15:17,'#ddd',500))
-  })
-  add('</g>',...legend)
-  const top = langY + (mobile ? 158 : 135)
-  add(line(margin,top-42,inner))
-  heading(margin,top,timeline,'Contribuições por mês')
-  const peakText = 'Melhor dia · '+shortDate(peak.date)+' · '+number(peak.contributionCount)+' contribuições'
-  add(label(mobile?margin:width-margin,mobile?top+29:top,peakText,mobile?15:16,'#bebebe',400,mobile?'start':'end'))
-  const entries = [...monthly]
-  const max = Math.max(...monthly.values())
-  const bottom = top + (mobile?184:171)
-  const inset = mobile ? 18 : 22
-  const dx = (inner-2*inset)/(entries.length-1)
-  const dots = entries.map(([date,n],i) => [Math.round(margin+inset+dx*i), bottom-Math.round(n/max*110),date,n])
-  const path = 'M'+dots.map(([x,y]) => x+' '+y).join('L')
-  for (let i=0;i<4;i++) add(line(margin,bottom-i*34,inner))
-  add(`<path d="${path}V${bottom}H${margin+inset}Z" fill="url(#area)"/><path d="${path}" fill="none" stroke="#f1f1f1" stroke-width="2.5" stroke-linejoin="round"/>`)
-  dots.forEach(([x,y,date,n],i) => {
-    add(`<circle cx="${x}" cy="${y}" r="${n?4.7:3}" stroke="white" stroke-width="1.6" fill="${n?'white':'black'}"/>`)
-    if (n) add(label(x,y-12,n,16,'white',700,'middle'))
-    const edge = i === 0 || i === entries.length-1
-    const tick = edge ? month(date)+'/'+date.slice(2,4) : month(date)
-    if (edge || !mobile || (i%2===0 && i < entries.length-2))
-      add(label(x,bottom+27,tick,mobile?13:15,'#bbb',400,'middle'))
+  const col = inner/3
+  stats.forEach(([n,name],i) => {
+    const x = Math.round(margin+col*(i+.5))
+    const size = Math.min(mobile?44:58, Math.floor((col-6)/(.54*number(n).length)))
+    add(`<text x="${x}" y="${mobile?106:131}" font-size="${size}" text-anchor="middle" font-weight="bold" letter-spacing="-1.7" fill="white">${number(n)}</text>`,
+        label(x,mobile?134:164,name,mobile?16:19,sub,400,'middle'))
+    if(i) add(line(Math.round(margin+i*col),mobile?72:83,0,mobile?62:79))
   })
 
-  // A cobrinha percorre os quadrados do calendário semanal, da esquerda para a direita.
-  const gridY = bottom+58, step = inner/weeks.length, size = step*.78
-  add('<g id="calendar">')
-  const rows = []
-  weeks.forEach((week,i) => {
-    for (const d of week.contributionDays) {
-      const row = new Date(d.date+'T00:00:00Z').getUTCDay()
-      const x = margin + i*step, y = gridY+row*step
-      const color = !d.contributionCount?'#1c1c1c':d.contributionCount<2?'#777':d.contributionCount<5?'#aaa':'#fff'
-      add(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${size.toFixed(1)}" height="${size.toFixed(1)}" rx="${mobile?1:2}" fill="${color}"/>`)
+  // Meses parciais nas pontas do intervalo recebem o ano na legenda.
+  const entries = [...monthly]
+  const max = Math.max(1,...monthly.values())
+  const plotTop = mobile ? 219 : 259
+  const bottom = plotTop+(mobile?105:125)
+  const inset = mobile ? 19 : 24
+  const dx = (inner-2*inset)/(entries.length-1)
+  const dots = entries.map(([key,n],i) => [Math.round(margin+inset+i*dx),bottom-(bottom-plotTop)*n/max,key,n])
+  const path = 'M'+dots.map(([x,y]) => x+' '+y.toFixed(1)).join('L')
+  add(label(margin,plotTop-48,'Contribuições por mês',mobile?16:18,'#ededee',600))
+  for (let i=1;i<=3;i++) {
+    const y = Math.round(bottom-(bottom-plotTop)*i/3)
+    add(`<path d="M${margin} ${y}H${right}" stroke="#26282c" stroke-dasharray="3 6"/>`)
+  }
+  add(`<path d="${path}V${bottom}H${margin+inset}Z" fill="url(#area)"/>
+<path d="${path}" stroke-linejoin="round" fill="none" stroke="#eef1f5" stroke-width="2.3"/>`)
+  dots.forEach(([x,y,date,n],i) => {
+    const edge = !i || i===entries.length-1
+    if(n){
+      add(`<circle cx="${x}" cy="${y}" r="10" fill="#fff" opacity=".12"/><circle cx="${x}" cy="${y}" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>`)
+      add(num(x,y-14,n,mobile?16:18,'middle'))
+    } else add(`<circle cx="${x}" cy="${y}" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>`)
+    if(edge || !mobile || (i%2===0 && i<entries.length-2)) {
+      const tick = edge ? month(date)+'/'+date.slice(2,4) : month(date)
+      add(label(x,bottom+29,tick,mobile?14:16,sub,400,'middle'))
     }
-    const day = week.contributionDays.find(d=>d.contributionCount>0)
-    rows.push(day ? new Date(day.date+'T00:00:00Z').getUTCDay() : Math.round(3+2*Math.sin(i*.53)))
   })
+
+  // A animação percorre os dias ativos e depois libera o calendário para leitura.
+  const gridY = bottom+(mobile?52:61)
+  const step = inner/(weeks.length-.23)
+  const size = step*.77
   let trail = ''
-  rows.forEach((row,i) => {
-    const x = (margin+step*i+size/2).toFixed(1)
-    const y = (gridY+row*step+size/2).toFixed(1)
-    trail += i ? 'H'+x+'V'+y : 'M'+x+' '+y
+  weeks.forEach((week,i) => {
+    const x = margin+i*step
+    let row = Math.round(3+2*Math.cos(i*.53)), most = 0
+    for(const d of week.contributionDays) {
+      const dow = new Date(d.date+'T00:00:00Z').getUTCDay()
+      const y = gridY+dow*step
+      const color = !d.contributionCount?'#191b1e':d.contributionCount<2?'#838991':d.contributionCount<5?'#b9bdc3':'#fff'
+      add(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${size.toFixed(1)}" height="${size.toFixed(1)}" rx="${mobile?1:2.5}" fill="${color}"/>`)
+      if (d.contributionCount>most) {most=d.contributionCount; row=dow}
+    }
+    const cx = (x+size/2).toFixed(1), cy = (gridY+step*row+size/2).toFixed(1)
+    trail += i ? 'H'+cx+'V'+cy : 'M'+cx+' '+cy
   })
-  add(`<path class="snake" d="${trail}" stroke="#fafafa" stroke-width="${size.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" pathLength="1000" stroke-dasharray="78 1100" stroke-dashoffset="80" fill="none"><animate attributeName="stroke-dashoffset" from="80" to="-1002" dur="15s" repeatCount="indefinite"/></path></g>`)
-  const height = Math.ceil(gridY+step*7+25)
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width*2}" height="${height*2}" font-family="Arial,Helvetica,sans-serif" role="img">
-<title>Últimos 12 meses no GitHub — ${total} contribuições, ${collection.totalCommitContributions} commits, ${active.length} dias ativos. ${peakText}.</title>
+  add(`<g class="snake" fill="none" stroke-linecap="round" stroke-linejoin="round">`)
+  for (const [length,stroke,scale] of [[90,'#686c74',.74],[62,'#bfc2ca',.88],[32,'white',1]]) {
+    add(`<path d="${trail}" stroke="${stroke}" stroke-width="${(size*scale).toFixed(1)}" pathLength="1000" stroke-dasharray="${length} 1200" stroke-dashoffset="${length}"><animate attributeName="stroke-dashoffset" from="${length}" to="${length-1100}" begin="1.5s" dur="4.9s" fill="freeze"/></path>`)
+  }
+  add('</g>')
+
+  const rule = Math.ceil(gridY+7*step+(mobile?22:32))
+  const langY = rule+(mobile?40:48)
+  const recordY = mobile?langY+235:langY
+  const recordX = mobile?margin:522
+  const colEnd = mobile?right:464
+  add(divider(rule), title(margin,langY,'Linguagens mais usadas',mobile))
+  const cx = mobile?margin+69:margin+76
+  const cy = langY+101
+  const r = mobile?57:63
+  let offset = 0
+  const listX = cx+r+(mobile?34:42)
+  const rows = segment.length
+  for(const [i,{name,color,bytes:n}] of segment.entries()) {
+    const tint = /^#[0-9a-f]{6}$/i.test(color) ? color : '#aaa'
+    const length = n*1000/bytes
+    const gap = rows>1?Math.min(7,length*.22):0
+    add(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" pathLength="1000" stroke="${tint}" stroke-width="${mobile?19:21}" stroke-dasharray="${(length-gap).toFixed(3)} 1000" stroke-dashoffset="${(-offset).toFixed(3)}" transform="rotate(-90 ${cx} ${cy})"/>`)
+    offset += length
+    const y = cy+6+Math.round((i-(rows-1)/2)*36)
+    const pct = (rounded[i]/10).toFixed(1).replace('.',',')+'%'
+    const fontSize = Math.min(mobile?16:18,Math.floor((colEnd-listX-88)/(.59*name.length)))
+    add(`<circle cx="${listX}" cy="${y-6}" r="5" fill="${tint}"/>`,
+        label(listX+15,y,name,fontSize,'#eee'),num(colEnd,y,pct,mobile?16:17,'end'))
+  }
+  add(`<g transform="translate(${cx-18} ${cy-18}) scale(1.5)">${icon(0,0,bracketIcon)}</g>`)
+  if(mobile) add(divider(recordY-40))
+  else add(line(493,langY-15,0,186))
+  add(title(recordX,recordY,'Sequências e recordes',mobile))
+  const peaks = [
+    [flame,'Sequência atual',units(streak)],
+    [trophy,'Maior sequência',units(longest)],
+    [calendarIcon, total ? 'Pico em '+shortDate(peak.date) : 'Maior atividade',
+      number(peak.contributionCount)+(peak.contributionCount===1?' contribuição':' contribuições')]
+  ]
+  peaks.forEach(([d,name,value],i) => {
+    const y = recordY+57+49*i
+    add(icon(recordX,y-17,d),label(recordX+35,y,name,mobile?16:17,'#d3d4d8'),num(right,y,value,value.length>17?14:mobile?16:17,'end'))
+    if(i<2) add(line(recordX,y+17,right-recordX))
+  })
+
+  const height = recordY+(mobile?193:205)
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width*2}" height="${height*2}" viewBox="0 0 ${width} ${height}" role="img" font-family="Arial,Helvetica,sans-serif">
+<title>Últimos 12 meses no GitHub — ${total} contribuições, ${collection.totalCommitContributions} commits e ${active.length} dias ativos. ${total?'Pico em '+shortDate(peak.date)+' com '+number(peak.contributionCount)+' contribuições.':''}</title>
 <style>@media(prefers-reduced-motion:reduce){.snake{display:none}}</style>
-<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="white" stop-opacity=".32"/><stop offset="1" stop-color="white" stop-opacity=".03"/></linearGradient></defs>
-<rect width="100%" height="100%" fill="black"/>
+<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#eff4ff" stop-opacity=".40"/><stop offset="1" stop-color="#e4e9ff" stop-opacity=".025"/></linearGradient></defs>
+<rect width="100%" height="100%" fill="#000"/>
 ${out.join('\n')}
 </svg>\n`
   writeFileSync('assets/atividade'+(mobile?'-mobile':'')+'.svg',svg)

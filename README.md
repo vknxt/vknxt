@@ -1,60 +1,22 @@
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=soft&color=000000&height=120&section=header&text=Arthur%20VK&fontSize=70&fontAlignY=50&animation=fadeIn" alt="Header" />
-  
-  <a href="https://github.com/vknxt">
-    <img src="https://readme-typing-svg.herokuapp.com/?font=Fira+Code&weight=500&color=FFFFFF&size=24&center=true&vCenter=true&width=800&height=50&lines=Full+Stack+Developer;Java+%7C+Kotlin+%7C+JavaScript;Welcome+to+my+world" alt="Typing SVG" />
-  </a>
-</div>
+<picture>
+  <source media="(max-width: 540px)" srcset="assets/capa-mobile.svg">
+  <img src="assets/capa.svg" width="100%" alt="Arthur VK (@vknxt) — Desenvolvedor full stack">
+</picture>
 
-<br>
+## <img src="assets/estrela.svg" width="25" alt=""> Projeto em destaque
 
-<div align="center">
-  <img height="170em" src="https://github-readme-stats.vercel.app/api?username=vknxt&show_icons=true&count_private=true&hide_border=true&title_color=FFFFFF&icon_color=FFFFFF&text_color=FFFFFF&bg_color=000000" />
-  <img height="170em" src="https://github-readme-streak-stats.herokuapp.com/?user=vknxt&theme=dark&background=000000&hide_border=true&stroke=FFFFFF&ring=FFFFFF&fire=FFFFFF&currStreakLabel=FFFFFF" />
-</div>
+Criei o **[Atlas](https://github.com/vknxt/atlas)** para pesquisar documentos jurídicos, revisar minutas e estudar para a OAB. Você pode conferir as fontes no chat, preencher um contrato no editor e exportá-lo para o Word.
 
-<div align="center">
-  <img height="170em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=vknxt&layout=compact&hide_border=true&title_color=FFFFFF&text_color=FFFFFF&bg_color=000000" />
-</div>
+[**Abrir o Atlas**](https://atlas.rede.wine/) &nbsp;·&nbsp; [Código](https://github.com/vknxt/atlas) &nbsp;·&nbsp; [Vídeo de 16 s](https://github.com/vknxt/atlas#atlas-em-movimento)
 
-<br>
+## <img src="assets/terminal.svg" width="25" alt=""> Tecnologias que uso
 
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=vknxt&bg_color=000000&color=FFFFFF&line=FFFFFF&point=FFFFFF&area=true&hide_border=true" width="100%" />
-</div>
+**Linguagens**<br>`Java` `Kotlin` `JavaScript` `TypeScript`
 
-<br>
+**Web e banco de dados**<br>`Next.js` `Node.js` `HTML` `CSS` `SQLite`
 
-<div align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=vknxt&theme=darkhub&row=1&column=6&no-bg=true&margin-w=15" />
-</div>
+**Ferramentas**<br>`Git` `GitHub` `VS Code`
 
 ---
 
-<div align="center">
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" />
-  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-
-  <br>
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
-  
-  <br>
-  <img src="https://img.shields.io/badge/VSCode-0078D4?style=for-the-badge&logo=visual%20studio%20code&logoColor=white" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-</div>
-
----
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/vknxt/vknxt/output/github-contribution-grid-snake.svg" alt="Snake" />
-</div>
-
-<br>
-
-<div align="center">
-  <img src="https://komarev.com/ghpvc/?username=vknxt&color=000000&style=for-the-badge&label=VIEWS" />
-  <a href="mailto:arthurperez654@gmail.com">
-    <img src="https://img.shields.io/badge/-000000?style=for-the-badge&logo=gmail&logoColor=white" />
+<img src="assets/carta.svg" width="21" alt=""> &nbsp; [Enviar e-mail](mailto:arthurperez654@gmail.com) &nbsp;·&nbsp; [Repositórios](https://github.com/vknxt?tab=repositories)

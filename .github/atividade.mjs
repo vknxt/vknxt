@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import { snake } from './cobrinha.mjs'
 import { writeHeaders } from './topo.mjs'
-import { icon as languageIcon, repositoryTools, writeTechnologies } from './tecnologias.mjs'
+import { icon as languageIcon, glowingIcon, gleamGradient, repositoryTools, writeTechnologies } from './tecnologias.mjs'
 
 const query = `query($after: String) {
   user(login: "vknxt") {
@@ -220,12 +220,13 @@ function report(mobile, animated) {
   // Uma volta inclui o total de linguagens e uma pausa por item da legenda.
   const slots = rows+1
   const duration = 14
+  const slotStart = i => -((slots-i)%slots)*duration/slots-.25
   const fade = i => {
-    const begin = ((slots-i)%slots)*duration/slots+.25
     const times = [0,.017,1/slots,1/slots+.017,1].map(v=>v.toFixed(5)).join(';')
-    return `<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="${times}" begin="-${begin.toFixed(3)}s" dur="${duration}s" repeatCount="indefinite"/>`
+    return `<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="${times}" begin="${slotStart(i).toFixed(3)}s" dur="${duration}s" repeatCount="indefinite"/>`
   }
   const legend = [], highlights = []
+  if (animated) add(`<defs>${gleamGradient('chart-gleam')}</defs>`)
   add('<g class="wheel">')
   if (animated) add(`<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="${duration}s" repeatCount="indefinite"/>`)
   for(const [i,{name,color,bytes:n,grouped}] of segment.entries()) {
@@ -237,14 +238,16 @@ function report(mobile, animated) {
     const mid = Math.round(cy+(i-(rows-1)/2)*pitch)
     const pct = percent(i)
     const symbolSize = (mobile?22:24) + (['Dockerfile','Batchfile'].includes(name)?5:0)
+    const timing = {begin:slotStart(i+1), duration, span:duration/slots, gleam:'chart-gleam'}
     const symbol = grouped ? icon(listX-12,mid-12,layersIcon)
+      : animated ? glowingIcon(name,tint,listX,mid,symbolSize,'stat'+i,timing)
       : languageIcon(name,tint,listX,mid,symbolSize,'stat'+i)
     const available = colEnd-textX-(mobile?74:85)
     const fontSize = Math.min(mobile?16:18,Math.max(12,Math.floor(available/(.58*name.length))))
     const fit = name.length*fontSize*.59>available ? ` textLength="${available}" lengthAdjust="spacingAndGlyphs"` : ''
     if (animated) {
       const mark = grouped ? icon(cx-12,cy-22,layersIcon)
-        : languageIcon(name,tint,cx,cy-(mobile?10:12),symbolSize+(mobile?8:13),'focus'+i)
+        : glowingIcon(name,tint,cx,cy-(mobile?10:12),symbolSize+(mobile?8:13),'focus'+i,timing)
       highlights.push(`<g class="focus" opacity="0">${fade(i+1)}
         <rect x="${listX-19}" y="${mid-17}" width="${colEnd-listX+26}" height="34" rx="7" fill="${tint}" fill-opacity=".17"/>
         <path d="M${listX-19} ${mid-9}v18" stroke="${tint}" stroke-linecap="round" stroke-width="3"/>

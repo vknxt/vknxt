@@ -1,5 +1,5 @@
 import { writeFileSync } from 'node:fs'
-import { icon } from './tecnologias.mjs'
+import { glowingIcon, gleamGradient } from './tecnologias.mjs'
 
 const role = 'Full Stack Developer'
 const font = "Consolas,'Liberation Mono',monospace"
@@ -49,7 +49,9 @@ function typeLine(line, index, duration, cx, y, small) {
   if (start>0) show.push([start,1])
   show.push([end-.055,0],[duration,0])
   const clip = 'typing-'+index
-  const marker = title ? '' : icon(text,color,fmt(x-gutter+imageSize/2),fmt(y-size*.34),imageSize,'lang'+index)
+  const marker = title ? '' : glowingIcon(text,color,fmt(x-gutter+imageSize/2),fmt(y-size*.34),imageSize,'lang'+index,{
+    begin:start, duration, span:end-start-.14, gleam:'typing-gleam'
+  })
   return `<g class="phrase" opacity="0">
   ${anim('opacity',show)}
   <clipPath id="${clip}"><rect x="${x-1}" y="${y-size}" width="0" height="${size+9}">
@@ -94,7 +96,7 @@ export function header(languages, small, animated) {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w*2}" height="${h*2}" viewBox="0 0 ${w} ${h}" role="img">
 <title>VK — ${title}</title>
 <rect width="100%" height="100%" fill="#000"/>
-<defs>
+<defs>${animated?gleamGradient('typing-gleam'):''}
  <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#f4f5f7"/><stop offset="1" stop-color="#adb3bd"/></linearGradient>
  <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="0" x2="375"><stop stop-color="#777e88"/><stop offset=".39" stop-color="#fafbff"/><stop offset=".78" stop-color="#9ba2ad"/><stop offset="1" stop-opacity="0"/></linearGradient>
  <g class="moving" id="wave" fill="none" stroke="url(#wire)" stroke-width="${small?1.75:1}">

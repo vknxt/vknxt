@@ -84,38 +84,57 @@ const accents = new Map(Object.entries({
   'Three.js':'#d2d6db', 'GitHub Actions':'#4294ff'
 }))
 
-// A luz percorre as diagonais da grade. O pulso, o zoom e o reflexo
-// usam o mesmo relógio, sem mover o nome da tecnologia.
-function illuminate(mark, { index, accent, cx, cy, bounds, phase, strength }) {
-  const repeat = `begin="-${(phase*7).toFixed(4)}s" dur="7s" repeatCount="indefinite"`
-  const pulse = `keyTimes="0;.17;.44;1" calcMode="spline" keySplines=".4 0 .25 1;.4 0 .25 1;0 0 1 1" ${repeat}`
+export function gleamGradient(id) {
+  return `<linearGradient id="${id}">
+    <stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white" stop-opacity=".5"/>
+    <stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>`
+}
+
+// O pulso e o reflexo ocupam apenas o intervalo de destaque de cada ícone.
+function illuminate(mark, { index, accent, cx, cy, bounds, radius, strength, begin, duration, span, gleam }) {
+  const repeat = `begin="${begin.toFixed(4)}s" dur="${duration}s" repeatCount="indefinite"`
+  const time = fraction => Number((fraction*span/duration).toFixed(7)).toString().replace(/^0\./,'.')
+  const pulse = `keyTimes="0;${time(17/44)};${time(1)};1" calcMode="spline" keySplines=".4 0 .25 1;.4 0 .25 1;0 0 1 1" ${repeat}`
+  const halo = bounds
+    ? `<rect ${bounds} fill="url(#light${index})" fill-opacity="${strength}" stroke="url(#rim${index})" stroke-width="1.6"/>`
+    : `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="url(#light${index})" fill-opacity="${strength}"/>`
   return `<defs>
-      <radialGradient id="light${index}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${cx*1.55}">
+      <radialGradient id="light${index}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${radius}">
         <stop stop-color="${accent}"/><stop offset=".36" stop-color="${accent}" stop-opacity=".75"/>
         <stop offset="1" stop-color="${accent}" stop-opacity="0"/>
-      </radialGradient>
+      </radialGradient>${bounds ? `
       <linearGradient id="rim${index}">
         <stop stop-color="${accent}"/><stop offset=".75" stop-color="${accent}" stop-opacity="0"/>
-      </linearGradient>
+      </linearGradient>` : ''}
       <mask id="shape${index}" mask-type="alpha" maskUnits="userSpaceOnUse" x="-30" y="-30" width="60" height="60">
         <use xlink:href="#mark${index}"/>
       </mask>
     </defs>
     <g class="shine" opacity="0">
       <animate attributeName="opacity" values="0;1;0;0" ${pulse}/>
-      <rect ${bounds} fill="url(#light${index})" fill-opacity="${strength}" stroke="url(#rim${index})" stroke-width="1.6"/>
+      ${halo}
     </g>
     <g transform="translate(${cx} ${cy})">
       <g class="zoom">
         <animateTransform attributeName="transform" type="scale" values="1;1.12;1;1" ${pulse}/>
         <g id="mark${index}">${mark}</g>
         <g class="shine" mask="url(#shape${index})">
-          <rect x="-17" y="-30" width="34" height="60" fill="url(#gleam)" transform="skewX(-20)">
-            <animate attributeName="x" values="-70;-70;38;38" keyTimes="0;.08;.28;1" ${repeat}/>
+          <rect x="-17" y="-30" width="34" height="60" fill="url(#${gleam})" transform="skewX(-20)">
+            <animate attributeName="x" values="-70;-70;38;38" keyTimes="0;${time(8/44)};${time(28/44)};1" ${repeat}/>
           </rect>
         </g>
       </g>
     </g>`
+}
+
+// Preserva o contraste nas marcas com fundo transparente e traços finos.
+const intensity = name => ['Node.js','React','GitHub Actions','Batchfile'].includes(name) ? .32 : .66
+
+export function glowingIcon(name, color, cx, cy, size, index, timing) {
+  return illuminate(icon(name,color,0,0,size,index), {
+    index, cx, cy, radius:Math.round(size*1.06), strength:intensity(name),
+    accent:accents.get(name) || ink(color), ...timing
+  })
 }
 
 export function technologyPanel(list, small, animated=true) {
@@ -128,9 +147,7 @@ export function technologyPanel(list, small, animated=true) {
   const top = small?60:73
   const height = top+rows*(tileHeight+gap)+(small?16:22)
   const gradients = []
-  if (animated) gradients.push(`<linearGradient id="gleam">
-    <stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white" stop-opacity=".5"/>
-    <stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>`)
+  if (animated) gradients.push(gleamGradient('gleam'))
   const bounds = `width="${tileWidth}" height="${tileHeight}" rx="13"`
   const tiles = list.map(({name,color},index)=>{
     const row = Math.floor(index/cols)
@@ -147,10 +164,11 @@ export function technologyPanel(list, small, animated=true) {
       <stop stop-color="${accent}" stop-opacity=".23"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/>
     </radialGradient>`)
     const phase = (1.17-(row+index%cols)/(rows+cols-1))%1
-    // Preserva o contraste nas marcas com fundo transparente e traços finos.
-    const strength = ['Node.js','React','GitHub Actions','Batchfile'].includes(name) ? .32 : .66
     const symbol = animated
-      ? illuminate(icon(name,color,0,0,size,'tool'+index), { index, accent, cx:iconX, cy:tileHeight/2, bounds, phase, strength })
+      ? illuminate(icon(name,color,0,0,size,'tool'+index), {
+          index, accent, cx:iconX, cy:tileHeight/2, bounds, radius:iconX*1.55, strength:intensity(name),
+          begin:-phase*7, duration:7, span:3.08, gleam:'gleam'
+        })
       : icon(name,color,iconX,tileHeight/2,size,'tool'+index)
     return `<g transform="translate(${x} ${y})">
       <rect ${bounds} fill="#0a0b0d" stroke="url(#edge)"/>

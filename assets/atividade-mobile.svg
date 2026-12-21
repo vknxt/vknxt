@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="1832" viewBox="0 0 420 916" role="img" font-family="Arial,Helvetica,sans-serif">
-<title>Últimos 12 meses no GitHub — 45 contribuições, 43 commits e 4 dias ativos. Pico em 13 mar com 30 contribuições.</title>
+<title>Últimos 12 meses no GitHub — 46 contribuições, 44 commits e 4 dias ativos. Pico em 13 mar com 30 contribuições.</title>
 <style>@media(prefers-reduced-motion:reduce){.snake{display:none}}</style>
 <defs><radialGradient id="glow"><stop stop-color="#eaf3ff" stop-opacity=".29"/><stop offset="1" stop-color="#dae8ff" stop-opacity="0"/></radialGradient>
 <linearGradient id="area" x2="0" y2="1"><stop stop-color="#eff4ff" stop-opacity=".44"/><stop offset=".65" stop-color="#b7c3d4" stop-opacity=".14"/><stop offset="1" stop-color="#e4e9ff" stop-opacity=".025"/></linearGradient></defs>
@@ -7,9 +7,9 @@
 <path d="M22 1l376 0" stroke="#2a2a2a"/>
 <text x="22" y="42" fill="#fafafa" font-weight="bold" font-size="21" letter-spacing="-.6">Atividade no GitHub</text>
 <text x="398" y="41" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="end">Últimos 12 meses</text>
-<text x="85" y="106" font-size="44" text-anchor="middle" font-weight="bold" letter-spacing="-1.7" fill="white">45</text>
+<text x="85" y="106" font-size="44" text-anchor="middle" font-weight="bold" letter-spacing="-1.7" fill="white">46</text>
 <text x="85" y="134" fill="#c1c5cb" font-size="16" font-weight="400" text-anchor="middle">Contribuições</text>
-<text x="210" y="106" font-size="44" text-anchor="middle" font-weight="bold" letter-spacing="-1.7" fill="white">43</text>
+<text x="210" y="106" font-size="44" text-anchor="middle" font-weight="bold" letter-spacing="-1.7" fill="white">44</text>
 <text x="210" y="134" fill="#c1c5cb" font-size="16" font-weight="400" text-anchor="middle">Commits</text>
 <path d="M147 72l0 62" stroke="#2a2a2a"/>
 <text x="335" y="106" font-size="44" text-anchor="middle" font-weight="bold" letter-spacing="-1.7" fill="white">4</text>
@@ -19,8 +19,8 @@
 <path d="M22 289H398" stroke="#272a2e" stroke-dasharray="2 6"/>
 <path d="M22 254H398" stroke="#272a2e" stroke-dasharray="2 6"/>
 <path d="M22 219H398" stroke="#272a2e" stroke-dasharray="2 6"/>
-<path d="M41 324.0C51.1 324.0 58.9 324.0 69 324.0C79.1 324.0 86.9 324.0 97 324.0C107.4 324.0 115.6 219.0 126 219.0C136.1 219.0 143.9 324.0 154 324.0C164.1 324.0 171.9 324.0 182 324.0C192.1 324.0 199.9 324.0 210 324.0C220.1 324.0 227.9 324.0 238 324.0C248.1 324.0 255.9 324.0 266 324.0C276.4 324.0 284.6 324.0 295 324.0C305.1 324.0 312.9 324.0 323 324.0C333.1 324.0 340.9 324.0 351 324.0C361.1 324.0 368.9 285.8 379 285.8V324H41Z" fill="url(#area)"/>
-<path d="M41 324.0C51.1 324.0 58.9 324.0 69 324.0C79.1 324.0 86.9 324.0 97 324.0C107.4 324.0 115.6 219.0 126 219.0C136.1 219.0 143.9 324.0 154 324.0C164.1 324.0 171.9 324.0 182 324.0C192.1 324.0 199.9 324.0 210 324.0C220.1 324.0 227.9 324.0 238 324.0C248.1 324.0 255.9 324.0 266 324.0C276.4 324.0 284.6 324.0 295 324.0C305.1 324.0 312.9 324.0 323 324.0C333.1 324.0 340.9 324.0 351 324.0C361.1 324.0 368.9 285.8 379 285.8" stroke-linejoin="round" fill="none" stroke="#eef1f5" stroke-width="2.5"/>
+<path d="M41 324.0C51.1 324.0 58.9 324.0 69 324.0C79.1 324.0 86.9 324.0 97 324.0C107.4 324.0 115.6 219.0 126 219.0C136.1 219.0 143.9 324.0 154 324.0C164.1 324.0 171.9 324.0 182 324.0C192.1 324.0 199.9 324.0 210 324.0C220.1 324.0 227.9 324.0 238 324.0C248.1 324.0 255.9 324.0 266 324.0C276.4 324.0 284.6 324.0 295 324.0C305.1 324.0 312.9 324.0 323 324.0C333.1 324.0 340.9 324.0 351 324.0C361.1 324.0 368.9 282.6 379 282.6V324H41Z" fill="url(#area)"/>
+<path d="M41 324.0C51.1 324.0 58.9 324.0 69 324.0C79.1 324.0 86.9 324.0 97 324.0C107.4 324.0 115.6 219.0 126 219.0C136.1 219.0 143.9 324.0 154 324.0C164.1 324.0 171.9 324.0 182 324.0C192.1 324.0 199.9 324.0 210 324.0C220.1 324.0 227.9 324.0 238 324.0C248.1 324.0 255.9 324.0 266 324.0C276.4 324.0 284.6 324.0 295 324.0C305.1 324.0 312.9 324.0 323 324.0C333.1 324.0 340.9 324.0 351 324.0C361.1 324.0 368.9 282.6 379 282.6" stroke-linejoin="round" fill="none" stroke="#eef1f5" stroke-width="2.5"/>
 <circle cx="41" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
 <text x="41" y="353" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="middle">dez/25</text>
 <circle cx="69" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
@@ -41,9 +41,9 @@
 <circle cx="323" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
 <text x="323" y="353" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="middle">out</text>
 <circle cx="351" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
-<path d="M379 285.8181818181818V324" stroke="#dce5f1" stroke-opacity=".32" stroke-dasharray="2 4"/>
-<circle cx="379" cy="285.8181818181818" r="16" fill="url(#glow)"/><circle cx="379" cy="285.8181818181818" r="10" fill="#fff" opacity=".15"/><circle cx="379" cy="285.8181818181818" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>
-<text x="379" y="271.8181818181818" font-family="Consolas,'Liberation Mono',monospace" font-size="16" text-anchor="middle" fill="#ededef">12</text>
+<path d="M379 282.6363636363636V324" stroke="#dce5f1" stroke-opacity=".32" stroke-dasharray="2 4"/>
+<circle cx="379" cy="282.6363636363636" r="16" fill="url(#glow)"/><circle cx="379" cy="282.6363636363636" r="10" fill="#fff" opacity=".15"/><circle cx="379" cy="282.6363636363636" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>
+<text x="379" y="268.6363636363636" font-family="Consolas,'Liberation Mono',monospace" font-size="16" text-anchor="middle" fill="#ededef">13</text>
 <text x="379" y="353" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="middle">dez/26</text>
 <rect x="22.0" y="376.0" width="5.5" height="5.5" rx="1.4" fill="#1c1e21"/>
 <rect x="22.0" y="383.1" width="5.5" height="5.5" rx="1.4" fill="#1c1e21"/>

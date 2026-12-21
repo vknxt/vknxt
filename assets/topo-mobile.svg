@@ -3,10 +3,40 @@
 <rect width="100%" height="100%" fill="#000"/>
 <defs><linearGradient id="typing-gleam">
     <stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white" stop-opacity=".5"/>
-    <stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
- <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#f4f5f7"/><stop offset="1" stop-color="#adb3bd"/></linearGradient>
- <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="0" x2="375"><stop stop-color="#777e88"/><stop offset=".39" stop-color="#fafbff"/><stop offset=".78" stop-color="#9ba2ad"/><stop offset="1" stop-opacity="0"/></linearGradient>
- <g class="moving" id="wave" fill="none" stroke="url(#wire)" stroke-width="1.75">
+    <stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs>
+<defs>
+  <linearGradient id="silver" x2="0" y2="1">
+    <stop stop-color="#fff"/><stop offset=".38" stop-color="#ebebeb"/>
+    <stop offset=".68" stop-color="#b3b3b3"/><stop offset="1" stop-color="#ececec"/>
+  </linearGradient>
+  <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="0" x2="375">
+    <stop stop-color="#858585"/><stop offset=".39" stop-color="#fff"/>
+    <stop offset=".78" stop-color="#aaa"/><stop offset="1" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="taper" gradientUnits="userSpaceOnUse" x1="245" x2="365">
+    <stop stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".54"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="fade-tip" maskUnits="userSpaceOnUse" x="-32" y="-45" width="420" height="300">
+    <rect x="-32" y="-45" width="420" height="300" fill="url(#taper)"/>
+  </mask>
+  <radialGradient id="spark"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-20%" y="-45%" width="140%" height="190%"><feGaussianBlur stdDeviation="4.5"/></filter>
+  <filter id="bloom" x="-35%" y="-70%" width="170%" height="240%"><feGaussianBlur stdDeviation="12"/></filter>
+  <linearGradient id="wave-light" gradientUnits="userSpaceOnUse" x1="-230" x2="-34" y1="0" y2="0">
+    <stop stop-color="#fff" stop-opacity="0"/><stop offset=".32" stop-color="#fff" stop-opacity=".42"/>
+    <stop offset=".51" stop-color="#fff"/><stop offset=".68" stop-color="#fff" stop-opacity=".54"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    <animate attributeName="x1" values="-230;-230;385;385" keyTimes="0;.015;.78;1" dur="3.5s" begin="-1s" repeatCount="indefinite"/><animate attributeName="x2" values="-34;-34;581;581" keyTimes="0;.015;.78;1" dur="3.5s" begin="-1s" repeatCount="indefinite"/>
+  </linearGradient>
+  <linearGradient id="vk-light" gradientUnits="userSpaceOnUse" x1="-208" x2="-120" y1="0" y2="30">
+    <stop stop-color="#fff" stop-opacity="0"/><stop offset=".32" stop-color="#fff" stop-opacity=".42"/>
+    <stop offset=".51" stop-color="#fff"/><stop offset=".68" stop-color="#fff" stop-opacity=".54"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    <animate attributeName="x1" values="-208;-208;164;164" keyTimes="0;.45;.96;1" dur="3.5s" begin="-1s" repeatCount="indefinite"/><animate attributeName="x2" values="-120;-120;252;252" keyTimes="0;.45;.96;1" dur="3.5s" begin="-1s" repeatCount="indefinite"/>
+  </linearGradient>
+  <path id="vk" d="M-98 0H-70L-46 62L-22 0H5L-32 90H-60ZM13 0H37V36L70 0H103L61 44L105 90H71L37 52V90H13Z"/>
+  <g class="moving" id="wave" fill="none">
 <path d="M-18 35C61 -112 113 191 206 104S321 125 369 95" stroke-opacity="0.30"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M-18 35C61 -112 113 191 206 104S321 125 369 95;M-18 42C67 -100 112 184 200 94S316 119 369 98;M-18 48C73 -85 113 182 195 86S310 110 369 99;M-18 53C80 -68 117 188 192 79S304 99 369 100;M-18 56C87 -51 122 199 191 75S299 86 369 100;M-18 57C92 -35 130 215 192 74S296 73 369 98;M-18 56C96 -22 138 234 196 76S294 62 369 96;M-18 53C99 -13 146 255 201 81S294 53 369 93;M-18 48C99 -9 153 275 207 88S296 47 369 89;M-18 42C97 -11 159 292 215 97S300 45 369 86;M-18 35C93 -18 163 305 222 106S305 47 369 83;M-18 28C87 -30 164 312 228 116S310 53 369 80;M-18 22C81 -45 163 314 233 124S316 62 369 79;M-18 17C74 -62 159 308 236 131S322 73 369 78;M-18 14C67 -79 154 297 237 135S327 86 369 78;M-18 13C62 -95 146 281 236 136S330 99 369 80;M-18 14C58 -108 138 262 232 134S332 110 369 82;M-18 17C55 -117 130 241 227 129S332 119 369 85;M-18 22C55 -121 123 221 221 122S330 125 369 89;M-18 28C57 -119 117 204 213 113S326 127 369 92;M-18 35C61 -112 113 191 206 104S321 125 369 95"/></path>
 <path d="M-18 40C62 -101 113 183 205 99S320 126 369 96" stroke-opacity="0.31"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M-18 40C62 -101 113 183 205 99S320 126 369 96;M-18 47C68 -89 112 177 199 89S315 119 369 98;M-18 53C74 -73 114 177 194 81S309 110 369 100;M-18 57C81 -56 118 183 192 75S303 98 369 100;M-18 60C88 -39 124 195 191 71S299 85 369 100;M-18 61C93 -23 131 212 193 71S296 73 369 98;M-18 59C97 -11 139 232 197 73S294 62 369 96;M-18 56C99 -3 147 252 202 78S294 53 369 93;M-18 51C99 0 154 272 209 86S297 48 369 89;M-18 45C96 -3 160 289 216 95S301 47 369 86;M-18 38C92 -11 163 301 223 105S306 49 369 83;M-18 31C86 -23 164 307 229 114S311 56 369 80;M-18 25C80 -39 162 307 234 122S317 65 369 79;M-18 20C73 -56 158 301 236 128S323 77 369 78;M-18 18C66 -73 152 289 237 132S327 90 369 79;M-18 17C61 -89 145 272 235 132S330 102 369 81;M-18 18C57 -101 137 253 231 130S332 113 369 83;M-18 22C55 -109 129 232 226 125S332 122 369 86;M-18 27C55 -112 122 212 219 117S329 127 369 90;M-18 33C58 -109 116 196 212 108S325 128 369 93;M-18 40C62 -101 113 183 205 99S320 126 369 96"/></path>
 <path d="M-18 45C63 -90 113 176 204 94S319 126 369 97" stroke-opacity="0.32"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M-18 45C63 -90 113 176 204 94S319 126 369 97;M-18 52C69 -77 112 171 198 84S314 119 369 99;M-18 58C76 -61 114 172 194 76S308 109 369 101;M-18 62C83 -44 119 179 191 71S302 97 369 101;M-18 64C89 -27 125 192 191 68S298 84 369 100;M-18 65C94 -12 132 210 193 68S295 72 369 98;M-18 63C97 0 141 230 197 71S294 61 369 96;M-18 59C99 7 148 250 203 76S295 53 369 93;M-18 54C98 9 155 270 210 84S297 49 369 89;M-18 47C96 5 160 286 217 93S301 48 369 86;M-18 40C91 -4 163 297 224 103S307 52 369 83;M-18 34C85 -17 164 302 230 112S312 59 369 81;M-18 28C78 -33 162 301 234 120S318 69 369 79;M-18 24C71 -50 157 293 237 126S324 81 369 79;M-18 21C65 -67 151 280 237 129S328 94 369 80;M-18 21C60 -82 144 263 235 129S331 106 369 81;M-18 23C57 -94 135 243 231 126S332 117 369 84;M-18 27C55 -101 128 222 225 120S331 125 369 87;M-18 32C56 -103 121 203 218 112S329 129 369 91;M-18 39C58 -99 116 187 211 103S325 130 369 94;M-18 45C63 -90 113 176 204 94S319 126 369 97"/></path>
@@ -42,12 +72,45 @@
 <path d="M-18 182C96 264 136 44 195 92S294 112 369 110" stroke-opacity="0.32"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M-18 182C96 264 136 44 195 92S294 112 369 110;M-18 180C98 274 144 64 200 97S294 102 369 108;M-18 175C99 279 152 85 206 103S296 96 369 104;M-18 169C97 278 158 103 213 112S299 93 369 101;M-18 162C94 272 162 117 220 122S304 94 369 98;M-18 156C88 261 164 125 227 131S309 99 369 95;M-18 149C82 246 163 128 232 140S315 108 369 93;M-18 144C75 230 160 124 236 147S321 119 369 92;M-18 141C68 212 155 113 237 151S326 132 369 92;M-18 139C63 196 148 98 236 153S330 144 369 94;M-18 140C58 182 140 80 233 152S332 156 369 96;M-18 143C56 172 132 59 228 148S332 166 369 99;M-18 147C55 167 124 39 222 141S330 172 369 102;M-18 153C57 168 118 21 215 132S327 175 369 105;M-18 160C60 174 114 7 208 123S322 174 369 109;M-18 167C66 185 112 -2 201 113S317 169 369 111;M-18 173C72 200 113 -4 196 104S311 160 369 113;M-18 178C79 216 116 0 192 97S305 149 369 114;M-18 182C86 234 121 10 191 93S300 136 369 114;M-18 183C91 250 128 25 192 91S296 124 369 113;M-18 182C96 264 136 44 195 92S294 112 369 110"/></path>
 <path d="M-18 186C96 275 138 42 196 98S294 112 369 110" stroke-opacity="0.31"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M-18 186C96 275 138 42 196 98S294 112 369 110;M-18 183C99 284 146 62 201 103S294 102 369 107;M-18 178C99 288 153 82 207 110S296 97 369 104;M-18 172C97 286 159 100 215 119S300 95 369 101;M-18 165C93 279 163 113 222 128S305 96 369 98;M-18 158C87 268 164 120 228 138S310 102 369 95;M-18 152C81 252 163 122 233 146S316 111 369 93;M-18 147C74 235 159 116 236 153S322 123 369 93;M-18 144C67 218 154 105 237 157S327 135 369 93;M-18 143C62 202 146 89 236 158S330 148 369 94;M-18 144C58 189 138 70 232 156S332 159 369 97;M-18 147C55 180 130 49 227 151S332 169 369 100;M-18 152C55 176 123 29 221 144S330 174 369 103;M-18 158C57 178 117 12 213 135S326 176 369 106;M-18 165C61 185 113 -1 206 126S321 175 369 110;M-18 172C67 196 112 -9 200 116S316 169 369 112;M-18 178C73 212 113 -10 195 108S310 160 369 114;M-18 183C80 229 117 -5 192 101S304 148 369 115;M-18 186C87 246 122 6 191 97S299 136 369 114;M-18 187C92 262 130 22 192 96S296 123 369 113;M-18 186C96 275 138 42 196 98S294 112 369 110"/></path>
 <path d="M-18 190C97 286 139 39 197 104S294 111 369 110" stroke-opacity="0.30"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M-18 190C97 286 139 39 197 104S294 111 369 110;M-18 186C99 294 147 60 202 109S294 103 369 107;M-18 181C99 297 154 80 209 116S297 97 369 104;M-18 175C96 294 160 97 216 125S301 96 369 100;M-18 168C92 286 163 109 223 135S306 99 369 97;M-18 161C86 274 164 115 229 144S311 105 369 95;M-18 155C80 258 162 115 234 153S317 115 369 94;M-18 151C73 241 158 109 236 159S323 126 369 93;M-18 148C66 224 152 97 237 162S327 139 369 94;M-18 147C61 208 145 80 235 163S330 152 369 95;M-18 148C57 196 137 61 231 160S332 163 369 98;M-18 152C55 188 129 40 226 155S332 171 369 101;M-18 157C55 185 122 20 219 148S329 177 369 104;M-18 163C58 188 116 3 212 139S325 178 369 108;M-18 170C62 196 113 -9 205 129S320 175 369 111;M-18 177C68 208 112 -15 199 120S315 169 369 113;M-18 183C74 224 114 -15 194 111S309 159 369 114;M-18 187C81 241 118 -9 192 105S303 148 369 115;M-18 190C88 258 124 3 191 102S299 135 369 114;M-18 191C93 274 131 20 193 101S296 122 369 113;M-18 190C97 286 139 39 197 104S294 111 369 110"/></path>
- </g>
+  </g>
+  <g id="ribbon">
+    <use xlink:href="#wave" stroke="url(#wire)" stroke-width="1.75"/>
+    <g stroke="url(#wave-light)" mask="url(#fade-tip)">
+      <use xlink:href="#wave" stroke-width="4" opacity=".58" filter="url(#soft)"/>
+      <use xlink:href="#wave" stroke-width="2.5"/>
+    </g>
+  </g>
 </defs>
-<use xlink:href="#wave" transform="translate(0 18) scale(.366 .44)"/>
-<use xlink:href="#wave" transform="translate(420 110) scale(-.366 -.44)"/>
-<g transform="translate(210 36) scale(0.69)">
- <path fill="url(#silver)" d="M-98 0H-70L-46 62L-22 0H5L-32 90H-60ZM13 0H37V36L70 0H103L61 44L105 90H71L37 52V90H13Z"/>
+<use xlink:href="#ribbon" transform="translate(0 18) scale(.366 .44)"/>
+<use xlink:href="#ribbon" transform="translate(420 110) scale(-.366 -.44)"/>
+<g transform="translate(210 36) scale(0.69) translate(0 45)">
+  <g>
+    <animateTransform attributeName="transform" type="scale" values="1;1;1.035;1;1" keyTimes="0;.4;.68;.95;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .25 1;.4 0 .25 1;0 0 1 1" dur="3.5s" begin="-1s" repeatCount="indefinite"/>
+    <g transform="translate(0 -45)">
+      <use xlink:href="#vk" fill="white" filter="url(#bloom)" opacity=".18">
+        <animate attributeName="opacity" values=".16;.16;.65;.16;.16" keyTimes="0;.4;.68;.95;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .25 1;.4 0 .25 1;0 0 1 1" dur="3.5s" begin="-1s" repeatCount="indefinite"/>
+      </use>
+      <use xlink:href="#vk" fill="url(#silver)"/>
+      <g fill="url(#vk-light)">
+        <use xlink:href="#vk" filter="url(#soft)"/>
+        <use xlink:href="#vk"/>
+      </g>
+      <g transform="translate(-94 0)" fill="white" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.46;.55;.66;1" dur="3.5s" begin="-1s" repeatCount="indefinite"/>
+    <path d="M0-16Q1-1 14 0Q1 1 0 16Q-1 1-14 0Q-1-1 0-16">
+      <animateTransform attributeName="transform" type="scale" values="0;0;1;0;0" keyTimes="0;.46;.55;.66;1" dur="3.5s" begin="-1s" repeatCount="indefinite"/>
+    </path>
+    <circle r="13" fill="url(#spark)"/>
+  </g>
+      <g transform="translate(98 89)" fill="white" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.75;.87;.98;1" dur="3.5s" begin="-1s" repeatCount="indefinite"/>
+    <path d="M0-16Q1-1 14 0Q1 1 0 16Q-1 1-14 0Q-1-1 0-16">
+      <animateTransform attributeName="transform" type="scale" values="0;0;1;0;0" keyTimes="0;.75;.87;.98;1" dur="3.5s" begin="-1s" repeatCount="indefinite"/>
+    </path>
+    <circle r="13" fill="url(#spark)"/>
+  </g>
+    </g>
+  </g>
 </g>
 <g><text x="210" y="146" text-anchor="middle" font-family="Consolas,'Liberation Mono',monospace" font-size="18" fill="#f1f1f1">Full Stack Developer</text><set attributeName="display" to="none" begin="0s" fill="freeze"/></g>
 <g class="phrase" opacity="0">

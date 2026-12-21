@@ -1,10 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="364" viewBox="0 0 420 182" role="img">
 <title>VK — Full Stack Developer · TypeScript · CSS · JavaScript · Python · Dockerfile · Batchfile</title>
 <rect width="100%" height="100%" fill="#000"/>
+
 <defs>
- <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#f4f5f7"/><stop offset="1" stop-color="#adb3bd"/></linearGradient>
- <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="0" x2="375"><stop stop-color="#777e88"/><stop offset=".39" stop-color="#fafbff"/><stop offset=".78" stop-color="#9ba2ad"/><stop offset="1" stop-opacity="0"/></linearGradient>
- <g class="moving" id="wave" fill="none" stroke="url(#wire)" stroke-width="1.75">
+  <linearGradient id="silver" x2="0" y2="1">
+    <stop stop-color="#fff"/><stop offset=".38" stop-color="#ebebeb"/>
+    <stop offset=".68" stop-color="#b3b3b3"/><stop offset="1" stop-color="#ececec"/>
+  </linearGradient>
+  <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="0" x2="375">
+    <stop stop-color="#858585"/><stop offset=".39" stop-color="#fff"/>
+    <stop offset=".78" stop-color="#aaa"/><stop offset="1" stop-opacity="0"/>
+  </linearGradient>
+  <path id="vk" d="M-98 0H-70L-46 62L-22 0H5L-32 90H-60ZM13 0H37V36L70 0H103L61 44L105 90H71L37 52V90H13Z"/>
+  <g class="moving" id="wave" fill="none">
 <path d="M-18 35C61 -112 113 191 206 104S321 125 369 95" stroke-opacity="0.30"></path>
 <path d="M-18 40C62 -101 113 183 205 99S320 126 369 96" stroke-opacity="0.31"></path>
 <path d="M-18 45C63 -90 113 176 204 94S319 126 369 97" stroke-opacity="0.32"></path>
@@ -40,12 +48,19 @@
 <path d="M-18 182C96 264 136 44 195 92S294 112 369 110" stroke-opacity="0.32"></path>
 <path d="M-18 186C96 275 138 42 196 98S294 112 369 110" stroke-opacity="0.31"></path>
 <path d="M-18 190C97 286 139 39 197 104S294 111 369 110" stroke-opacity="0.30"></path>
- </g>
+  </g>
+  <g id="ribbon">
+    <use xlink:href="#wave" stroke="url(#wire)" stroke-width="1.75"/>
+  </g>
 </defs>
-<use xlink:href="#wave" transform="translate(0 18) scale(.366 .44)"/>
-<use xlink:href="#wave" transform="translate(420 110) scale(-.366 -.44)"/>
-<g transform="translate(210 36) scale(0.69)">
- <path fill="url(#silver)" d="M-98 0H-70L-46 62L-22 0H5L-32 90H-60ZM13 0H37V36L70 0H103L61 44L105 90H71L37 52V90H13Z"/>
+<use xlink:href="#ribbon" transform="translate(0 18) scale(.366 .44)"/>
+<use xlink:href="#ribbon" transform="translate(420 110) scale(-.366 -.44)"/>
+<g transform="translate(210 36) scale(0.69) translate(0 45)">
+  <g>
+    <g transform="translate(0 -45)">
+      <use xlink:href="#vk" fill="url(#silver)"/>
+    </g>
+  </g>
 </g>
 <text x="210" y="137" text-anchor="middle" font-family="Consolas,'Liberation Mono',monospace" font-size="18" fill="#f1f1f1">Full Stack Developer</text><text x="210" y="163" text-anchor="middle" font-family="Consolas,'Liberation Mono',monospace" font-size="13" fill="#bfc5ce" textLength="264" lengthAdjust="spacingAndGlyphs">TypeScript  ·  CSS  ·  JavaScript</text>
 </svg>

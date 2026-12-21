@@ -82,6 +82,90 @@ function waves(animated) {
   }).join('\n')
 }
 
+// Dois reflexos por volta das ondas. As pontas da faixa ficam fora do
+// desenho quando a animação reinicia.
+const loop = 'dur="3.5s" begin="-1s" repeatCount="indefinite"'
+function reflection(id, width, start, end, times, slope=0) {
+  const sweep = (attr,offset) => {
+    const a=start+offset, b=end+offset
+    return `<animate attributeName="${attr}" values="${a};${a};${b};${b}" keyTimes="${times}" ${loop}/>`
+  }
+  return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${start}" x2="${start+width}" y1="0" y2="${slope}">
+    <stop stop-color="#fff" stop-opacity="0"/><stop offset=".32" stop-color="#fff" stop-opacity=".42"/>
+    <stop offset=".51" stop-color="#fff"/><stop offset=".68" stop-color="#fff" stop-opacity=".54"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    ${sweep('x1',0)}${sweep('x2',width)}
+  </linearGradient>`
+}
+
+function glint(x,y,times) {
+  return `<g transform="translate(${x} ${y})" fill="white" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="${times}" ${loop}/>
+    <path d="M0-16Q1-1 14 0Q1 1 0 16Q-1 1-14 0Q-1-1 0-16">
+      <animateTransform attributeName="transform" type="scale" values="0;0;1;0;0" keyTimes="${times}" ${loop}/>
+    </path>
+    <circle r="13" fill="url(#spark)"/>
+  </g>`
+}
+
+function banner(small, animated) {
+  const w = small?420:920
+  const wave = `<g id="ribbon">
+    <use xlink:href="#wave" stroke="url(#wire)" stroke-width="${small?1.75:1}"/>
+    ${animated?`<g stroke="url(#wave-light)" mask="url(#fade-tip)">
+      <use xlink:href="#wave" stroke-width="${small?4:2.8}" opacity=".58" filter="url(#soft)"/>
+      <use xlink:href="#wave" stroke-width="${small?2.5:1.55}"/>
+    </g>`:''}
+  </g>`
+  const pulse = `keyTimes="0;.4;.68;.95;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .25 1;.4 0 .25 1;0 0 1 1" ${loop}`
+  return `<defs>
+  <linearGradient id="silver" x2="0" y2="1">
+    <stop stop-color="#fff"/><stop offset=".38" stop-color="#ebebeb"/>
+    <stop offset=".68" stop-color="#b3b3b3"/><stop offset="1" stop-color="#ececec"/>
+  </linearGradient>
+  <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="0" x2="375">
+    <stop stop-color="#858585"/><stop offset=".39" stop-color="#fff"/>
+    <stop offset=".78" stop-color="#aaa"/><stop offset="1" stop-opacity="0"/>
+  </linearGradient>
+  ${animated?`<linearGradient id="taper" gradientUnits="userSpaceOnUse" x1="245" x2="365">
+    <stop stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".54"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="fade-tip" maskUnits="userSpaceOnUse" x="-32" y="-45" width="420" height="300">
+    <rect x="-32" y="-45" width="420" height="300" fill="url(#taper)"/>
+  </mask>
+  <radialGradient id="spark"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-20%" y="-45%" width="140%" height="190%"><feGaussianBlur stdDeviation="4.5"/></filter>
+  <filter id="bloom" x="-35%" y="-70%" width="170%" height="240%"><feGaussianBlur stdDeviation="12"/></filter>
+  ${reflection('wave-light',196,-230,385,'0;.015;.78;1')}
+  ${reflection('vk-light',88,-208,164,'0;.45;.96;1',30)}`:''}
+  <path id="vk" d="M-98 0H-70L-46 62L-22 0H5L-32 90H-60ZM13 0H37V36L70 0H103L61 44L105 90H71L37 52V90H13Z"/>
+  <g class="moving" id="wave" fill="none">
+${waves(animated)}
+  </g>
+  ${wave}
+</defs>
+<use xlink:href="#ribbon" transform="translate(0 ${small?18:21}) scale(${small?'.366 .44':'.884 .72'})"/>
+<use xlink:href="#ribbon" transform="translate(${w} ${small?110:169}) scale(${small?'-.366 -.44':'-.884 -.72'})"/>
+<g transform="translate(${w/2} ${small?36:46}) scale(${small?.69:1}) translate(0 45)">
+  <g>
+    ${animated?`<animateTransform attributeName="transform" type="scale" values="1;1;1.035;1;1" ${pulse}/>`:''}
+    <g transform="translate(0 -45)">
+      ${animated?`<use xlink:href="#vk" fill="white" filter="url(#bloom)" opacity=".18">
+        <animate attributeName="opacity" values=".16;.16;.65;.16;.16" ${pulse}/>
+      </use>`:''}
+      <use xlink:href="#vk" fill="url(#silver)"/>
+      ${animated?`<g fill="url(#vk-light)">
+        <use xlink:href="#vk" filter="url(#soft)"/>
+        <use xlink:href="#vk"/>
+      </g>
+      ${glint(-94,0,'0;.46;.55;.66;1')}
+      ${glint(98,89,'0;.75;.87;.98;1')}`:''}
+    </g>
+  </g>
+</g>`.replace(/^ +\n/gm,'')
+}
+
 export function header(languages, small, animated) {
   const w=small?420:920, h=small?182:229, cx=w/2
   const y=small?146:181
@@ -96,18 +180,8 @@ export function header(languages, small, animated) {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w*2}" height="${h*2}" viewBox="0 0 ${w} ${h}" role="img">
 <title>VK — ${title}</title>
 <rect width="100%" height="100%" fill="#000"/>
-<defs>${animated?gleamGradient('typing-gleam'):''}
- <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#f4f5f7"/><stop offset="1" stop-color="#adb3bd"/></linearGradient>
- <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="0" x2="375"><stop stop-color="#777e88"/><stop offset=".39" stop-color="#fafbff"/><stop offset=".78" stop-color="#9ba2ad"/><stop offset="1" stop-opacity="0"/></linearGradient>
- <g class="moving" id="wave" fill="none" stroke="url(#wire)" stroke-width="${small?1.75:1}">
-${waves(animated)}
- </g>
-</defs>
-<use xlink:href="#wave" transform="translate(0 ${small?18:21}) scale(${small?'.366 .44':'.884 .72'})"/>
-<use xlink:href="#wave" transform="translate(${w} ${small?110:169}) scale(${small?'-.366 -.44':'-.884 -.72'})"/>
-<g transform="translate(${cx} ${small?36:46}) scale(${small?.69:1})">
- <path fill="url(#silver)" d="M-98 0H-70L-46 62L-22 0H5L-32 90H-60ZM13 0H37V36L70 0H103L61 44L105 90H71L37 52V90H13Z"/>
-</g>
+${animated?`<defs>${gleamGradient('typing-gleam')}</defs>`:''}
+${banner(small,animated)}
 ${body}
 </svg>\n`
 }

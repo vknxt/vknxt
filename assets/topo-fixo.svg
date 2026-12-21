@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1840" height="458" viewBox="0 0 920 229" role="img" font-family="Arial,Helvetica,sans-serif" fill="white">
+<title>VK — Full Stack Developer</title>
+<rect width="100%" height="100%" fill="#000"/>
+<defs>
+ <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#f4f5f7"/><stop offset="1" stop-color="#adb3bd"/></linearGradient>
+ <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="0" x2="375"><stop stop-color="#777e88"/><stop offset=".39" stop-color="#fafbff"/><stop offset=".78" stop-color="#9ba2ad"/><stop offset="1" stop-opacity="0"/></linearGradient>
+ <g id="wave" fill="none" stroke="url(#wire)" stroke-width="1">
+
+ <g class="rest"><path d="M-18 35C61 -112 113 191 206 104S321 125 369 95" stroke-opacity="0.30"></path>
+<path d="M-18 40C62 -101 113 183 205 99S320 126 369 96" stroke-opacity="0.31"></path>
+<path d="M-18 45C63 -90 113 176 204 94S319 126 369 97" stroke-opacity="0.32"></path>
+<path d="M-18 51C64 -79 112 169 203 89S318 127 369 98" stroke-opacity="0.35"></path>
+<path d="M-18 56C65 -68 112 162 202 84S317 127 369 99" stroke-opacity="0.38"></path>
+<path d="M-18 61C66 -57 112 155 201 79S316 127 369 100" stroke-opacity="0.43"></path>
+<path d="M-18 66C67 -45 112 148 199 74S315 128 369 100" stroke-opacity="0.48"></path>
+<path d="M-18 71C68 -34 112 142 198 70S314 128 369 101" stroke-opacity="0.54"></path>
+<path d="M-18 76C70 -22 112 136 198 66S313 127 369 102" stroke-opacity="0.60"></path>
+<path d="M-18 81C71 -10 112 130 197 63S312 127 369 103" stroke-opacity="0.65"></path>
+<path d="M-18 86C72 2 113 124 196 59S311 127 369 103" stroke-opacity="0.71"></path>
+<path d="M-18 91C73 14 113 118 195 56S310 127 369 104" stroke-opacity="0.77"></path>
+<path d="M-18 96C74 26 114 113 194 54S309 126 369 105" stroke-opacity="0.82"></path>
+<path d="M-18 101C76 38 114 108 194 51S308 126 369 105" stroke-opacity="0.87"></path>
+<path d="M-18 106C77 50 115 103 193 50S307 125 369 106" stroke-opacity="0.90"></path>
+<path d="M-18 111C78 62 116 98 193 48S306 125 369 107" stroke-opacity="0.93"></path>
+<path d="M-18 115C79 74 116 94 192 48S305 124 369 107" stroke-opacity="0.94"></path>
+<path d="M-18 120C81 86 117 89 192 47S304 123 369 107" stroke-opacity="0.95"></path>
+<path d="M-18 125C82 99 118 85 191 47S303 122 369 108" stroke-opacity="0.94"></path>
+<path d="M-18 129C83 111 119 81 191 48S302 122 369 108" stroke-opacity="0.93"></path>
+<path d="M-18 134C84 123 120 78 191 49S301 121 369 109" stroke-opacity="0.90"></path>
+<path d="M-18 138C86 135 121 74 191 50S300 120 369 109" stroke-opacity="0.87"></path>
+<path d="M-18 143C87 147 122 71 191 52S299 119 369 109" stroke-opacity="0.82"></path>
+<path d="M-18 147C88 159 124 67 191 55S299 118 369 110" stroke-opacity="0.77"></path>
+<path d="M-18 151C89 171 125 64 191 58S298 117 369 110" stroke-opacity="0.71"></path>
+<path d="M-18 155C90 183 126 61 191 61S297 117 369 110" stroke-opacity="0.65"></path>
+<path d="M-18 159C91 195 127 58 192 64S297 116 369 110" stroke-opacity="0.60"></path>
+<path d="M-18 163C92 207 129 56 192 68S296 115 369 110" stroke-opacity="0.54"></path>
+<path d="M-18 167C93 219 130 53 193 73S296 114 369 110" stroke-opacity="0.48"></path>
+<path d="M-18 171C94 230 132 51 193 77S295 114 369 110" stroke-opacity="0.43"></path>
+<path d="M-18 175C94 242 133 48 194 82S295 113 369 110" stroke-opacity="0.38"></path>
+<path d="M-18 179C95 253 135 46 194 87S295 112 369 110" stroke-opacity="0.35"></path>
+<path d="M-18 182C96 264 136 44 195 92S294 112 369 110" stroke-opacity="0.32"></path>
+<path d="M-18 186C96 275 138 42 196 98S294 112 369 110" stroke-opacity="0.31"></path>
+<path d="M-18 190C97 286 139 39 197 104S294 111 369 110" stroke-opacity="0.30"></path></g>
+ </g>
+ <clipPath id="reveal"><rect class="type" x="323" y="159" width="274" height="30"/></clipPath>
+</defs>
+
+<g class="motion">
+<use xlink:href="#wave" transform="translate(0 21) scale(.884 .72)"/>
+<use xlink:href="#wave" transform="translate(920 169) scale(-.884 -.72)"/>
+<g transform="translate(460 46) scale(1)">
+ <path fill="url(#silver)" d="M-98 0H-70L-46 62L-22 0H5L-32 90H-60ZM13 0H37V36L70 0H103L61 44L105 90H71L37 52V90H13Z"/>
+ </g>
+</g>
+<text x="460" y="181" text-anchor="middle" clip-path="url(#reveal)" font-family="Consolas,'Liberation Mono',monospace" font-size="22" textLength="270" lengthAdjust="spacingAndGlyphs" fill="#e0e3e7">Full Stack Developer</text>
+
+</svg>

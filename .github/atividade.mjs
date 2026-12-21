@@ -93,7 +93,7 @@ function report(mobile) {
   const out = []
   const add = (...items) => out.push(...items)
   const divider = y => line(margin,y,inner)
-  const sub = '#b3b6bd'
+  const sub = '#c1c5cb'
   const num = (x,y,value,size,align='start') =>
     `<text x="${x}" y="${y}" font-family="${mono}" font-size="${size}" text-anchor="${align}" fill="#ededef">${escape(value)}</text>`
 
@@ -118,18 +118,24 @@ function report(mobile) {
   const inset = mobile ? 19 : 24
   const dx = (inner-2*inset)/(entries.length-1)
   const dots = entries.map(([key,n],i) => [Math.round(margin+inset+i*dx),bottom-(bottom-plotTop)*n/max,key,n])
-  const path = 'M'+dots.map(([x,y]) => x+' '+y.toFixed(1)).join('L')
+  // Suaviza os encontros sem ultrapassar o valor de nenhum mês.
+  const path = dots.map(([x,y],i) => {
+    if (!i) return 'M'+x+' '+y.toFixed(1)
+    const [prevX,prevY] = dots[i-1]
+    const arc = (x-prevX)*.36
+    return 'C'+(prevX+arc).toFixed(1)+' '+prevY.toFixed(1)+' '+(x-arc).toFixed(1)+' '+y.toFixed(1)+' '+x+' '+y.toFixed(1)
+  }).join('')
   add(label(margin,plotTop-48,'Contribuições por mês',mobile?16:18,'#ededee',600))
   for (let i=1;i<=3;i++) {
     const y = Math.round(bottom-(bottom-plotTop)*i/3)
-    add(`<path d="M${margin} ${y}H${right}" stroke="#26282c" stroke-dasharray="3 6"/>`)
+    add(`<path d="M${margin} ${y}H${right}" stroke="#272a2e" stroke-dasharray="2 6"/>`)
   }
   add(`<path d="${path}V${bottom}H${margin+inset}Z" fill="url(#area)"/>
-<path d="${path}" stroke-linejoin="round" fill="none" stroke="#eef1f5" stroke-width="2.3"/>`)
+<path d="${path}" stroke-linejoin="round" fill="none" stroke="#eef1f5" stroke-width="2.5"/>`)
   dots.forEach(([x,y,date,n],i) => {
     const edge = !i || i===entries.length-1
     if(n){
-      add(`<circle cx="${x}" cy="${y}" r="10" fill="#fff" opacity=".12"/><circle cx="${x}" cy="${y}" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>`)
+      add(`<circle cx="${x}" cy="${y}" r="10" fill="#fff" opacity=".15"/><circle cx="${x}" cy="${y}" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>`)
       add(num(x,y-14,n,mobile?16:18,'middle'))
     } else add(`<circle cx="${x}" cy="${y}" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>`)
     if(edge || !mobile || (i%2===0 && i<entries.length-2)) {
@@ -138,30 +144,65 @@ function report(mobile) {
     }
   })
 
-  // A animação percorre os dias ativos e depois libera o calendário para leitura.
+  // Duas faixas independentes permitem voltar sem cruzar o próprio corpo.
   const gridY = bottom+(mobile?52:61)
   const step = inner/(weeks.length-.23)
   const size = step*.77
-  let trail = ''
+  const topLane = [], bottomLane = []
+  const xy = (column,row) => [margin+column*step+size/2,gridY+row*step+size/2]
   weeks.forEach((week,i) => {
     const x = margin+i*step
-    let row = Math.round(3+2*Math.cos(i*.53)), most = 0
+    let up = Math.round(1.35+1.2*Math.sin(i*.60)), down = Math.round(5+Math.cos(i*.74))
+    let high = 0, low = 0
     for(const d of week.contributionDays) {
-      const dow = new Date(d.date+'T00:00:00Z').getUTCDay()
-      const y = gridY+dow*step
-      const color = !d.contributionCount?'#191b1e':d.contributionCount<2?'#838991':d.contributionCount<5?'#b9bdc3':'#fff'
-      add(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${size.toFixed(1)}" height="${size.toFixed(1)}" rx="${mobile?1:2.5}" fill="${color}"/>`)
-      if (d.contributionCount>most) {most=d.contributionCount; row=dow}
+      const row = new Date(d.date+'T00:00:00Z').getUTCDay()
+      const y = gridY+row*step
+      const color = !d.contributionCount?'#1c1e21':d.contributionCount<2?'#888e96':d.contributionCount<5?'#bdc1c8':'#fff'
+      add(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${size.toFixed(1)}" height="${size.toFixed(1)}" rx="${mobile?1.4:2.8}" fill="${color}"/>`)
+      if (row<=3 && d.contributionCount>high) {high=d.contributionCount;up=row}
+      if (row>=4 && d.contributionCount>low) {low=d.contributionCount;down=row}
     }
-    const cx = (x+size/2).toFixed(1), cy = (gridY+step*row+size/2).toFixed(1)
-    trail += i ? 'H'+cx+'V'+cy : 'M'+cx+' '+cy
+    topLane.push(up)
+    bottomLane.push(down)
   })
-  add(`<g class="snake" fill="none" stroke-linecap="round" stroke-linejoin="round">`)
-  for (const [length,stroke,scale] of [[90,'#686c74',.74],[62,'#bfc2ca',.88],[32,'white',1]]) {
-    add(`<path d="${trail}" stroke="${stroke}" stroke-width="${(size*scale).toFixed(1)}" pathLength="1000" stroke-dasharray="${length} 1200" stroke-dashoffset="${length}"><animate attributeName="stroke-dashoffset" from="${length}" to="${length-1100}" begin="1.5s" dur="4.9s" fill="freeze"/></path>`)
+
+  // Fecha as extremidades e arredonda somente as curvas do trajeto.
+  const last=weeks.length-1
+  topLane[0]=topLane[1]=topLane[last]=topLane[last-1]=1
+  bottomLane[0]=bottomLane[1]=bottomLane[last]=bottomLane[last-1]=5
+  const points = []
+  for (const [lane,dir] of [[topLane,1],[bottomLane,-1]]) {
+    let i = dir>0 ? 0 : last
+    points.push(xy(i,lane[i]))
+    for (i+=dir; i>=0 && i<=last; i+=dir) {
+      if (lane[i]!==lane[i-dir]) points.push(xy(i,lane[i-dir]))
+      points.push(xy(i,lane[i]))
+    }
+  }
+  const near = (pt,other)=>pt.map((v,k)=>v+Math.sign(other[k]-v)*.39*step)
+  const coords = p=>p.map(v=>v.toFixed(2)).join(' ')
+  let trail = ''
+  const count = points.length
+  points.forEach((pt,i)=>{
+    const before=near(pt,points[(i+count-1)%count])
+    const after=near(pt,points[(i+1)%count])
+    trail+=(i?'L':'M')+coords(before)+'Q'+coords(pt)+' '+coords(after)
+  })
+  // A mesma duração e uma pequena defasagem mantêm os segmentos juntos em cada volta.
+  const start = out.length
+  add(`<defs><path id="route" d="${trail}Z"/></defs><g class="snake">`)
+  const colors=['#fff','#f9fafb','#e3e6ea','#ccd1d7','#b0b7bf','#939ca7','#78818d','#646c77','#515864','#424954','#363b44']
+  for (let i=colors.length-1;i>=0;i--) {
+    const s=size*(i===0?1.15:1-i*.035)
+    const part = i===0
+      ? '<rect x="-6.4" y="-5.5" width="13.4" height="11" rx="4.5"/><g fill="#090b0e"><circle cx="2.7" cy="-2.15" r="1.14"/><circle cx="2.7" cy="2.15" r="1.14"/></g>'
+      : '<rect x="-6" y="-5" width="12" height="10" rx="3.5"/>'
+    add(`<g fill="${colors[i]}"><animateMotion rotate="auto" calcMode="paced" dur="14s" begin="-${(1.30-i*.061).toFixed(3)}s" repeatCount="indefinite"><mpath xlink:href="#route"/></animateMotion><g transform="scale(${(s/10).toFixed(3)})">${part}</g></g>`)
   }
   add('</g>')
 
+
+  const animation = out.slice(start).join('\n')
   const rule = Math.ceil(gridY+7*step+(mobile?22:32))
   const langY = rule+(mobile?40:48)
   const recordY = mobile?langY+235:langY
@@ -186,7 +227,7 @@ function report(mobile) {
     add(`<circle cx="${listX}" cy="${y-6}" r="5" fill="${tint}"/>`,
         label(listX+15,y,name,fontSize,'#eee'),num(colEnd,y,pct,mobile?16:17,'end'))
   }
-  add(`<g transform="translate(${cx-18} ${cy-18}) scale(1.5)">${icon(0,0,bracketIcon)}</g>`)
+  add(`<circle cx="${cx}" cy="${cy}" r="${r-18}" fill="#0b0c0e" stroke="#24272b"/><g transform="translate(${cx-18} ${cy-18}) scale(1.5)">${icon(0,0,bracketIcon)}</g>`)
   if(mobile) add(divider(recordY-40))
   else add(line(493,langY-15,0,186))
   add(title(recordX,recordY,'Sequências e recordes',mobile))
@@ -203,14 +244,16 @@ function report(mobile) {
   })
 
   const height = recordY+(mobile?193:205)
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width*2}" height="${height*2}" viewBox="0 0 ${width} ${height}" role="img" font-family="Arial,Helvetica,sans-serif">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width*2}" height="${height*2}" viewBox="0 0 ${width} ${height}" role="img" font-family="Arial,Helvetica,sans-serif">
 <title>Últimos 12 meses no GitHub — ${total} contribuições, ${collection.totalCommitContributions} commits e ${active.length} dias ativos. ${total?'Pico em '+shortDate(peak.date)+' com '+number(peak.contributionCount)+' contribuições.':''}</title>
 <style>@media(prefers-reduced-motion:reduce){.snake{display:none}}</style>
-<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#eff4ff" stop-opacity=".40"/><stop offset="1" stop-color="#e4e9ff" stop-opacity=".025"/></linearGradient></defs>
+<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#eff4ff" stop-opacity=".44"/><stop offset=".65" stop-color="#b7c3d4" stop-opacity=".14"/><stop offset="1" stop-color="#e4e9ff" stop-opacity=".025"/></linearGradient></defs>
 <rect width="100%" height="100%" fill="#000"/>
 ${out.join('\n')}
 </svg>\n`
-  writeFileSync('assets/atividade'+(mobile?'-mobile':'')+'.svg',svg)
+  const suffix = mobile ? '-mobile.svg' : '.svg'
+  writeFileSync('assets/atividade'+suffix,svg)
+  writeFileSync('assets/atividade-fixa'+suffix,svg.replace(animation,''))
 }
 report(false)
 report(true)

@@ -2,7 +2,7 @@
 import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import { writeHeaders } from './topo.mjs'
-import { repositoryTools, writeTechnologies } from './tecnologias.mjs'
+import { icon as languageIcon, repositoryTools, writeTechnologies } from './tecnologias.mjs'
 
 const query = `query($after: String) {
   user(login: "vknxt") {
@@ -65,9 +65,11 @@ for (const day of days) {
 const all = [...languages.values()].sort((a,b) => b.bytes-a.bytes || a.name.localeCompare(b.name,'en'))
 const bytes = all.reduce((sum, item) => sum+item.bytes, 0)
 if (!bytes) throw new Error('Sem dados de linguagens')
-const segment = all.slice(0,3)
-const other = all.slice(3).reduce((sum,item) => sum+item.bytes, 0)
-if (other) segment.push({ name: 'Outras', color: '#989ca3', bytes: other })
+// Até seis linhas na legenda, sem esconder a última linguagem em "Outras".
+const limit = all.length > 6 ? 5 : 6
+const segment = all.slice(0,limit)
+const other = all.slice(limit).reduce((sum,item) => sum+item.bytes, 0)
+if (other) segment.push({ name: 'Outras', color: '#989ca3', bytes: other, grouped: true })
 const number = value => value.toLocaleString('pt-BR')
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const label = (x,y,txt,size=17,color='#ddd',weight=400,align='start') =>
@@ -76,16 +78,16 @@ const line = (x,y,w,h=0) => `<path d="M${x} ${y}l${w} ${h}" stroke="#2a2a2a"/>`
 const icon = (x,y,shape) => `<g transform="translate(${x} ${y})" stroke="#efefef" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${shape}"/></g>`
 const trophy = 'M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v5m-5 1h10'
 const flame = 'M10 2c0 7-6 8-6 13a8 8 0 0 0 16 0c0-4-2-6-3-7 0 3-2 4-2 4 1-5-3-9-5-10Zm1 11c-1 3-3 4-2 7a3.6 3.6 0 0 0 7-1c0-2-2-4-2-4s0 2-1 2z'
-// Mantém a soma dos percentuais em 100,0%, inclusive após o arredondamento.
-const shares = segment.map(({bytes: n}) => 1000*n/bytes)
+// Duas casas preservam as parcelas pequenas. A soma continua em 100%.
+const shares = segment.map(({bytes: n}) => 10000*n/bytes)
 const rounded = shares.map(Math.floor)
-const leftovers = 1000-rounded.reduce((a,b) => a+b,0)
+const leftovers = 10000-rounded.reduce((a,b) => a+b,0)
 shares.map((v,i) => ({ i, fraction:v-rounded[i] }))
   .sort((a,b) => b.fraction-a.fraction)
   .slice(0,leftovers).forEach(({i}) => rounded[i]++)
 
 const calendarIcon = 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1'
-const bracketIcon = 'M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18'
+const layersIcon = 'M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5'
 const mono = "Consolas,'Liberation Mono',monospace"
 const units = n => number(n)+(n===1?' dia':' dias')
 const title = (x,y,text,mobile) => `<text x="${x}" y="${y}" fill="#fafafa" font-weight="bold" font-size="${mobile?21:24}" letter-spacing="-.6">${escape(text)}</text>`
@@ -211,31 +213,43 @@ function report(mobile) {
   const animation = out.slice(start).join('\n')
   const rule = Math.ceil(gridY+7*step+(mobile?22:32))
   const langY = rule+(mobile?40:48)
-  const recordY = mobile?langY+235:langY
+  const rows = segment.length
+  const pitch = mobile?37:39
+  const extra = Math.max(0,rows-4)*pitch
+  const recordY = mobile?langY+235+extra:langY
   const recordX = mobile?margin:522
   const colEnd = mobile?right:464
   add(divider(rule), title(margin,langY,'Linguagens mais usadas',mobile))
-  const cx = mobile?margin+69:margin+76
-  const cy = langY+101
-  const r = mobile?57:63
+  const cx = mobile?margin+68:margin+79
+  const cy = langY+101+extra/2
+  const r = mobile?57:67
   let offset = 0
-  const listX = cx+r+(mobile?34:42)
-  const rows = segment.length
-  for(const [i,{name,color,bytes:n}] of segment.entries()) {
+  const listX = cx+r+(mobile?32:39)
+  const textX = listX+(mobile?23:27)
+  for(const [i,{name,color,bytes:n,grouped}] of segment.entries()) {
     const tint = /^#[0-9a-f]{6}$/i.test(color) ? color : '#aaa'
     const length = n*1000/bytes
     const gap = rows>1?Math.min(7,length*.22):0
     add(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" pathLength="1000" stroke="${tint}" stroke-width="${mobile?19:21}" stroke-dasharray="${(length-gap).toFixed(3)} 1000" stroke-dashoffset="${(-offset).toFixed(3)}" transform="rotate(-90 ${cx} ${cy})"/>`)
     offset += length
-    const y = cy+6+Math.round((i-(rows-1)/2)*36)
-    const pct = (rounded[i]/10).toFixed(1).replace('.',',')+'%'
-    const fontSize = Math.min(mobile?16:18,Math.floor((colEnd-listX-88)/(.59*name.length)))
-    add(`<circle cx="${listX}" cy="${y-6}" r="5" fill="${tint}"/>`,
-        label(listX+15,y,name,fontSize,'#eee'),num(colEnd,y,pct,mobile?16:17,'end'))
+    const mid = Math.round(cy+(i-(rows-1)/2)*pitch)
+    const pct = rounded[i] ? (rounded[i]/100).toFixed(2).replace('.',',')+'%' : '<0,01%'
+    const symbolSize = (mobile?22:24) + (['Dockerfile','Batchfile'].includes(name)?5:0)
+    const symbol = grouped ? icon(listX-12,mid-12,layersIcon)
+      : languageIcon(name,tint,listX,mid,symbolSize,'stat'+i)
+    const available = colEnd-textX-(mobile?74:85)
+    const fontSize = Math.min(mobile?16:18,Math.max(12,Math.floor(available/(.58*name.length))))
+    const fit = name.length*fontSize*.59>available ? ` textLength="${available}" lengthAdjust="spacingAndGlyphs"` : ''
+    add(symbol,
+        `<text x="${textX}" y="${mid+6}" font-size="${fontSize}" fill="#f2f4f7"${fit}>${escape(name)}</text>`,
+        num(colEnd,mid+6,pct,mobile?15:17,'end'))
+    if (i<rows-1) add(`<path d="M${textX} ${mid+Math.floor(pitch/2)}H${colEnd}" stroke="#191b1f"/>`)
   }
-  add(`<circle cx="${cx}" cy="${cy}" r="${r-18}" fill="#0b0c0e" stroke="#24272b"/><g transform="translate(${cx-18} ${cy-18}) scale(1.5)">${icon(0,0,bracketIcon)}</g>`)
+  add(`<circle cx="${cx}" cy="${cy}" r="${r-16}" fill="#0b0c0e" stroke="#24272b"/>`,
+      label(cx,cy+4,all.length,mobile?30:36,'white',700,'middle'),
+      label(cx,cy+(mobile?21:24),all.length===1?'linguagem':'linguagens',mobile?12:14,'#c1c5cb',400,'middle'))
   if(mobile) add(divider(recordY-40))
-  else add(line(493,langY-15,0,186))
+  else add(line(493,langY-15,0,186+extra))
   add(title(recordX,recordY,'Sequências e recordes',mobile))
   const peaks = [
     [flame,'Sequência atual',units(streak)],
@@ -244,12 +258,13 @@ function report(mobile) {
       number(peak.contributionCount)+(peak.contributionCount===1?' contribuição':' contribuições')]
   ]
   peaks.forEach(([d,name,value],i) => {
-    const y = recordY+57+49*i
+    const rowHeight = mobile?49:49+extra/3
+    const y = recordY+57+rowHeight*i+(mobile?0:extra/6)
     add(icon(recordX,y-17,d),label(recordX+35,y,name,mobile?16:17,'#d3d4d8'),num(right,y,value,value.length>17?14:mobile?16:17,'end'))
-    if(i<2) add(line(recordX,y+17,right-recordX))
+    if(i<2) add(line(recordX,y-6+rowHeight/2,right-recordX))
   })
 
-  const height = recordY+(mobile?193:205)
+  const height = recordY+(mobile?193:205+extra)
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width*2}" height="${height*2}" viewBox="0 0 ${width} ${height}" role="img" font-family="Arial,Helvetica,sans-serif">
 <title>Últimos 12 meses no GitHub — ${total} contribuições, ${collection.totalCommitContributions} commits e ${active.length} dias ativos. ${total?'Pico em '+shortDate(peak.date)+' com '+number(peak.contributionCount)+' contribuições.':''}</title>
 <style>@media(prefers-reduced-motion:reduce){.snake{display:none}}</style>

@@ -3,7 +3,7 @@
     <source media="(prefers-reduced-motion: reduce) and (max-width: 580px)" srcset="assets/topo-fixo-mobile.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/topo-fixo.svg">
     <source media="(max-width: 580px)" srcset="assets/topo-mobile.svg">
-    <img src="assets/topo.svg" width="100%" alt="VK — Full Stack Developer">
+    <img src="assets/topo.svg" width="100%" alt="VK — Full Stack Developer. Linguagens dos repositórios públicos em destaque.">
   </picture>
   <picture>
     <source media="(prefers-reduced-motion: reduce) and (max-width: 580px)" srcset="assets/atividade-fixa-mobile.svg">

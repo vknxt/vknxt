@@ -1,6 +1,7 @@
 // Estatísticas públicas do GitHub. Nenhuma referência a projetos individuais.
 import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
+import { writeHeaders } from './topo.mjs'
 
 const query = `query($after: String) {
   user(login: "vknxt") {
@@ -57,7 +58,7 @@ for (const day of days) {
   longest = Math.max(longest, streak)
 }
 
-const all = [...languages.values()].sort((a,b) => b.bytes-a.bytes)
+const all = [...languages.values()].sort((a,b) => b.bytes-a.bytes || a.name.localeCompare(b.name,'en'))
 const bytes = all.reduce((sum, item) => sum+item.bytes, 0)
 if (!bytes) throw new Error('Sem dados de linguagens')
 const segment = all.slice(0,3)
@@ -135,7 +136,8 @@ function report(mobile) {
   dots.forEach(([x,y,date,n],i) => {
     const edge = !i || i===entries.length-1
     if(n){
-      add(`<circle cx="${x}" cy="${y}" r="10" fill="#fff" opacity=".15"/><circle cx="${x}" cy="${y}" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>`)
+      add(`<path d="M${x} ${y}V${bottom}" stroke="#dce5f1" stroke-opacity=".32" stroke-dasharray="2 4"/>
+<circle cx="${x}" cy="${y}" r="16" fill="url(#glow)"/><circle cx="${x}" cy="${y}" r="10" fill="#fff" opacity=".15"/><circle cx="${x}" cy="${y}" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>`)
       add(num(x,y-14,n,mobile?16:18,'middle'))
     } else add(`<circle cx="${x}" cy="${y}" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>`)
     if(edge || !mobile || (i%2===0 && i<entries.length-2)) {
@@ -247,7 +249,8 @@ function report(mobile) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width*2}" height="${height*2}" viewBox="0 0 ${width} ${height}" role="img" font-family="Arial,Helvetica,sans-serif">
 <title>Últimos 12 meses no GitHub — ${total} contribuições, ${collection.totalCommitContributions} commits e ${active.length} dias ativos. ${total?'Pico em '+shortDate(peak.date)+' com '+number(peak.contributionCount)+' contribuições.':''}</title>
 <style>@media(prefers-reduced-motion:reduce){.snake{display:none}}</style>
-<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#eff4ff" stop-opacity=".44"/><stop offset=".65" stop-color="#b7c3d4" stop-opacity=".14"/><stop offset="1" stop-color="#e4e9ff" stop-opacity=".025"/></linearGradient></defs>
+<defs><radialGradient id="glow"><stop stop-color="#eaf3ff" stop-opacity=".29"/><stop offset="1" stop-color="#dae8ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="area" x2="0" y2="1"><stop stop-color="#eff4ff" stop-opacity=".44"/><stop offset=".65" stop-color="#b7c3d4" stop-opacity=".14"/><stop offset="1" stop-color="#e4e9ff" stop-opacity=".025"/></linearGradient></defs>
 <rect width="100%" height="100%" fill="#000"/>
 ${out.join('\n')}
 </svg>\n`
@@ -257,4 +260,5 @@ ${out.join('\n')}
 }
 report(false)
 report(true)
+writeHeaders(all)
 console.log({ total, commits: collection.totalCommitContributions, active: active.length, longest, streak })

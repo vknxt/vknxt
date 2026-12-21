@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1840" height="1682" viewBox="0 0 920 841" role="img" font-family="Arial,Helvetica,sans-serif">
 <title>Últimos 12 meses no GitHub — 45 contribuições, 43 commits e 4 dias ativos. Pico em 13 mar com 30 contribuições.</title>
 <style>@media(prefers-reduced-motion:reduce){.snake{display:none}}</style>
-<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#eff4ff" stop-opacity=".44"/><stop offset=".65" stop-color="#b7c3d4" stop-opacity=".14"/><stop offset="1" stop-color="#e4e9ff" stop-opacity=".025"/></linearGradient></defs>
+<defs><radialGradient id="glow"><stop stop-color="#eaf3ff" stop-opacity=".29"/><stop offset="1" stop-color="#dae8ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="area" x2="0" y2="1"><stop stop-color="#eff4ff" stop-opacity=".44"/><stop offset=".65" stop-color="#b7c3d4" stop-opacity=".14"/><stop offset="1" stop-color="#e4e9ff" stop-opacity=".025"/></linearGradient></defs>
 <rect width="100%" height="100%" fill="#000"/>
 <path d="M44 1l832 0" stroke="#2a2a2a"/>
 <text x="44" y="49" fill="#fafafa" font-weight="bold" font-size="24" letter-spacing="-.6">Atividade no GitHub</text>
@@ -26,7 +27,8 @@
 <text x="133" y="413" fill="#c1c5cb" font-size="16" font-weight="400" text-anchor="middle">jan</text>
 <circle cx="199" cy="384" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
 <text x="199" y="413" fill="#c1c5cb" font-size="16" font-weight="400" text-anchor="middle">fev</text>
-<circle cx="264" cy="259" r="10" fill="#fff" opacity=".15"/><circle cx="264" cy="259" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>
+<path d="M264 259V384" stroke="#dce5f1" stroke-opacity=".32" stroke-dasharray="2 4"/>
+<circle cx="264" cy="259" r="16" fill="url(#glow)"/><circle cx="264" cy="259" r="10" fill="#fff" opacity=".15"/><circle cx="264" cy="259" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>
 <text x="264" y="245" font-family="Consolas,'Liberation Mono',monospace" font-size="18" text-anchor="middle" fill="#ededef">33</text>
 <text x="264" y="413" fill="#c1c5cb" font-size="16" font-weight="400" text-anchor="middle">mar</text>
 <circle cx="329" cy="384" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
@@ -45,7 +47,8 @@
 <text x="721" y="413" fill="#c1c5cb" font-size="16" font-weight="400" text-anchor="middle">out</text>
 <circle cx="787" cy="384" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
 <text x="787" y="413" fill="#c1c5cb" font-size="16" font-weight="400" text-anchor="middle">nov</text>
-<circle cx="852" cy="338.54545454545456" r="10" fill="#fff" opacity=".15"/><circle cx="852" cy="338.54545454545456" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>
+<path d="M852 338.54545454545456V384" stroke="#dce5f1" stroke-opacity=".32" stroke-dasharray="2 4"/>
+<circle cx="852" cy="338.54545454545456" r="16" fill="url(#glow)"/><circle cx="852" cy="338.54545454545456" r="10" fill="#fff" opacity=".15"/><circle cx="852" cy="338.54545454545456" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>
 <text x="852" y="324.54545454545456" font-family="Consolas,'Liberation Mono',monospace" font-size="18" text-anchor="middle" fill="#ededef">12</text>
 <text x="852" y="413" fill="#c1c5cb" font-size="16" font-weight="400" text-anchor="middle">dez/26</text>
 <rect x="44.0" y="445.0" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>

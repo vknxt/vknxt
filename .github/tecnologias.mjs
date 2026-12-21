@@ -77,33 +77,49 @@ export function technologyList(languages, tools) {
   return list
 }
 
+const accents = new Map(Object.entries({
+  TypeScript:'#3188df', CSS:'#a16bda', JavaScript:'#f8dc39', Python:'#519de1',
+  Dockerfile:'#149ef6', Batchfile:'#a5b0ba', React:'#42d9fa', 'Next.js':'#bbbfc8',
+  'Node.js':'#72bd54', Vue:'#42b883', Svelte:'#ff5828', SQLite:'#59bfee',
+  'Three.js':'#d2d6db', 'GitHub Actions':'#4294ff'
+}))
+
 export function technologyPanel(list, small) {
   const width = small?420:920, margin = small?22:44
-  const max = small?3:6
-  const rows = Math.ceil(list.length/max)
-  const cols = Math.ceil(list.length/rows)
-  const spacing = (width-2*margin)/cols
-  const pitch = small?96:100
-  const height = (small?69:88)+rows*pitch
+  const cols = small?2:4
+  const rows = Math.ceil(list.length/cols)
+  const gap = small?10:14
+  const tileWidth = (width-2*margin-(cols-1)*gap)/cols
+  const tileHeight = small?62:74
+  const top = small?60:73
+  const height = top+rows*(tileHeight+gap)+(small?16:22)
+  const gradients = []
   const tiles = list.map(({name,color},index)=>{
     const row = Math.floor(index/cols)
-    const rowLength = Math.min(cols,list.length-row*cols)
-    const x = Math.round(width/2+(index%cols-(rowLength-1)/2)*spacing)
-    const y = (small?86:104)+row*pitch
-    const size = ['Batchfile','Dockerfile','SQLite','HTML','Java'].includes(name)?42:35
-    const font = small?15:17
-    const limit = spacing-9
-    const fit = name.length*font*.56>limit ? ` textLength="${limit}" lengthAdjust="spacingAndGlyphs"` : ''
+    const x = margin+(index%cols)*(tileWidth+gap)
+    const y = top+row*(tileHeight+gap)
+    const accent = accents.get(name) || ink(color)
+    const size = (small?33:39)+(['Batchfile','Dockerfile','SQLite','HTML','Java'].includes(name)?7:0)
+    const iconX = small?29:35
+    const textX = small?56:67
+    const limit = tileWidth-textX-9
+    const font = Math.min(small?16:18,Math.max(14,Math.floor(limit/(name.length*.53))))
+    const fit = name.length*font*.57>limit ? ` textLength="${limit}" lengthAdjust="spacingAndGlyphs"` : ''
+    gradients.push(`<radialGradient id="aura${index}" cx=".16" cy=".45" r=".78">
+      <stop stop-color="${accent}" stop-opacity=".23"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/>
+    </radialGradient>`)
     return `<g transform="translate(${x} ${y})">
-      <rect x="-28" y="-28" width="56" height="56" rx="15" fill="url(#tile)" stroke="#2d3036"/>
-      ${icon(name,color,0,0,size,'tool'+index)}
-      <text y="50" text-anchor="middle" font-size="${font}" fill="#e1e3e7"${fit}>${xml(name)}</text>
+      <rect width="${tileWidth}" height="${tileHeight}" rx="13" fill="#0a0b0d" stroke="url(#edge)"/>
+      <rect width="${tileWidth}" height="${tileHeight}" rx="13" fill="url(#aura${index})" stroke="${accent}" stroke-opacity=".16"/>
+      ${icon(name,color,iconX,tileHeight/2,size,'tool'+index)}
+      <text x="${textX}" y="${tileHeight/2+font*.34}" font-size="${font}" font-weight="600" fill="#f4f5f7"${fit}>${xml(name)}</text>
     </g>`
   })
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width*2}" height="${height*2}" viewBox="0 0 ${width} ${height}" role="img" font-family="Arial,Helvetica,sans-serif" fill="white">
 <title>Tecnologias — ${list.map(item=>xml(item.name)).join(', ')}</title>
 <rect width="100%" height="100%" fill="#000"/>
-<defs><linearGradient id="tile" x2="0" y2="1"><stop stop-color="#1a1b1e"/><stop offset="1" stop-color="#090a0c"/></linearGradient></defs>
+<defs><linearGradient id="edge" x2="0" y2="1"><stop stop-color="#373b42"/><stop offset="1" stop-color="#16181b"/></linearGradient>
+${gradients.join('\n')}</defs>
 <path stroke="#2a2c30" d="M${margin} 1H${width-margin}"/>
 <text x="${margin}" y="${small?39:46}" font-size="${small?21:24}" font-weight="bold" letter-spacing="-.6">Tecnologias</text>
 ${tiles.join('\n')}

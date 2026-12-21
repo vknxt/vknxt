@@ -1,6 +1,7 @@
 // Estatísticas públicas do GitHub. Nenhuma referência a projetos individuais.
 import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
+import { snake } from './cobrinha.mjs'
 import { writeHeaders } from './topo.mjs'
 import { icon as languageIcon, repositoryTools, writeTechnologies } from './tecnologias.mjs'
 
@@ -149,7 +150,7 @@ function report(mobile, animated) {
     add(`<path d="M${margin} ${y}H${right}" stroke="#272a2e" stroke-dasharray="2 6"/>`)
   }
   add(`<path d="${path}V${bottom}H${margin+inset}Z" fill="url(#area)"/>
-<path d="${path}" stroke-linejoin="round" fill="none" stroke="#eef1f5" stroke-width="2.5"/>`)
+<path d="${path}" stroke-linejoin="round" fill="none" stroke="${animated?'#a6aeb9':'#eef1f5'}" stroke-width="2.5"/>`)
   dots.forEach(([x,y,date,n],i) => {
     const edge = !i || i===entries.length-1
     if(n){
@@ -163,63 +164,44 @@ function report(mobile, animated) {
     }
   })
 
-  // Duas faixas independentes permitem voltar sem cruzar o próprio corpo.
-  const gridY = bottom+(mobile?52:61)
+  // O traço percorre a mesma curva dos dados. Comprimentos normalizados
+  // mantêm a ponta e o rastro juntos mesmo quando os picos mudam.
+  if (animated) {
+    add(`<g class="trace" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.045;.955;1" dur="7s" repeatCount="indefinite"/>`)
+    for (const length of [175,125,82,48,22]) {
+      add(`<path d="${path}" pathLength="1000" stroke="white" stroke-width="4" stroke-opacity=".42" stroke-linecap="round" fill="none" stroke-dasharray="${length} 2000">
+        <animate attributeName="stroke-dashoffset" from="${length}" to="${length-1000}" dur="7s" repeatCount="indefinite"/></path>`)
+    }
+    add(`<g><animateMotion path="${path}" calcMode="paced" dur="7s" repeatCount="indefinite"/>
+      <circle r="23" fill="url(#glow)"/><circle r="10" fill="#fff" opacity=".16"/>
+      <circle r="5" fill="#fff" stroke="#fff" stroke-width="1.5"/></g></g>`)
+  }
+
+  const dailyY = bottom+(mobile?76:90)
+  const swatches = ['#1c1e21','#888e96','#bdc1c8','#fff']
+  const keyX = right-(mobile?94:117)
+  const box = mobile?10:13
+  add(label(margin,dailyY,'Contribuições por dia',mobile?16:18,'#ededee',600),
+      label(keyX-8,dailyY,'Menos',mobile?13:15,sub,400,'end'),
+      label(right,dailyY,'Mais',mobile?13:15,sub,400,'end'))
+  swatches.forEach((color,i)=>add(`<rect x="${keyX+i*(box+4)}" y="${dailyY-box+1}" width="${box}" height="${box}" rx="2" fill="${color}"/>`))
+  const gridY = dailyY+(mobile?19:24)
   const step = inner/(weeks.length-.23)
   const size = step*.77
-  const topLane = [], bottomLane = []
-  const xy = (column,row) => [margin+column*step+size/2,gridY+row*step+size/2]
+  const cells = []
   weeks.forEach((week,i) => {
     const x = margin+i*step
-    let up = Math.round(1.35+1.2*Math.sin(i*.60)), down = Math.round(5+Math.cos(i*.74))
-    let high = 0, low = 0
     for(const d of week.contributionDays) {
       const row = new Date(d.date+'T00:00:00Z').getUTCDay()
       const y = gridY+row*step
-      const color = !d.contributionCount?'#1c1e21':d.contributionCount<2?'#888e96':d.contributionCount<5?'#bdc1c8':'#fff'
+      const color = swatches[!d.contributionCount?0:d.contributionCount<2?1:d.contributionCount<5?2:3]
       add(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${size.toFixed(1)}" height="${size.toFixed(1)}" rx="${mobile?1.4:2.8}" fill="${color}"/>`)
-      if (row<=3 && d.contributionCount>high) {high=d.contributionCount;up=row}
-      if (row>=4 && d.contributionCount>low) {low=d.contributionCount;down=row}
+      if (d.contributionCount) cells.push({column:i,row,value:d.contributionCount})
     }
-    topLane.push(up)
-    bottomLane.push(down)
   })
 
-  // Fecha as extremidades e arredonda somente as curvas do trajeto.
-  const last=weeks.length-1
-  topLane[0]=topLane[1]=topLane[last]=topLane[last-1]=1
-  bottomLane[0]=bottomLane[1]=bottomLane[last]=bottomLane[last-1]=5
-  const points = []
-  for (const [lane,dir] of [[topLane,1],[bottomLane,-1]]) {
-    let i = dir>0 ? 0 : last
-    points.push(xy(i,lane[i]))
-    for (i+=dir; i>=0 && i<=last; i+=dir) {
-      if (lane[i]!==lane[i-dir]) points.push(xy(i,lane[i-dir]))
-      points.push(xy(i,lane[i]))
-    }
-  }
-  const near = (pt,other)=>pt.map((v,k)=>v+Math.sign(other[k]-v)*.39*step)
-  const coords = p=>p.map(v=>v.toFixed(2)).join(' ')
-  let trail = ''
-  const count = points.length
-  points.forEach((pt,i)=>{
-    const before=near(pt,points[(i+count-1)%count])
-    const after=near(pt,points[(i+1)%count])
-    trail+=(i?'L':'M')+coords(before)+'Q'+coords(pt)+' '+coords(after)
-  })
-  // A mesma duração e uma pequena defasagem mantêm os segmentos juntos em cada volta.
-  if (animated) {
-    add(`<defs><path id="route" d="${trail}Z"/></defs><g class="snake">`)
-    const colors=['#fff','#f9fafb','#e3e6ea','#ccd1d7','#b0b7bf','#939ca7','#78818d','#646c77','#515864','#424954','#363b44']
-    for (let i=colors.length-1;i>=0;i--) {
-      const s=size*(i===0?1.15:1-i*.035)
-      const part = i===0
-        ? '<rect x="-6.4" y="-5.5" width="13.4" height="11" rx="4.5"/><g fill="#090b0e"><circle cx="2.7" cy="-2.15" r="1.14"/><circle cx="2.7" cy="2.15" r="1.14"/></g>'
-        : '<rect x="-6" y="-5" width="12" height="10" rx="3.5"/>'
-      add(`<g fill="${colors[i]}"><animateMotion rotate="auto" calcMode="paced" dur="14s" begin="-${(1.30-i*.061).toFixed(3)}s" repeatCount="indefinite"><mpath xlink:href="#route"/></animateMotion><g transform="scale(${(s/10).toFixed(3)})">${part}</g></g>`)
-    }
-    add('</g>')
-  }
+  if (animated) add(snake(weeks.length,cells,margin+size/2,gridY+size/2,step))
   const rule = Math.ceil(gridY+7*step+(mobile?22:32))
   const langY = rule+(mobile?40:48)
   const rows = segment.length
@@ -311,7 +293,7 @@ function report(mobile, animated) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width*2}" height="${height*2}" viewBox="0 0 ${width} ${height}" role="img" font-family="Arial,Helvetica,sans-serif">
 <title>Últimos 12 meses no GitHub — ${total} contribuições, ${collection.totalCommitContributions} commits e ${active.length} dias ativos. ${total?'Pico em '+shortDate(peak.date)+' com '+number(peak.contributionCount)+' contribuições.':''}</title>
 <desc>Sequência atual de ${units(streak)}. Maior sequência de ${units(longest)}. ${segment.map(({name},i)=>escape(name+' '+percent(i))).join(', ')}.</desc>
-<style>@media(prefers-reduced-motion:reduce){.snake,.focus{display:none}.wheel{transform:none!important}.count{opacity:1!important}}</style>
+<style>@media(prefers-reduced-motion:reduce){.trace,.snake,.focus{display:none}.wheel{transform:none!important}.count{opacity:1!important}}</style>
 <defs><radialGradient id="glow"><stop stop-color="#eaf3ff" stop-opacity=".29"/><stop offset="1" stop-color="#dae8ff" stop-opacity="0"/></radialGradient>
 <linearGradient id="area" x2="0" y2="1"><stop stop-color="#eff4ff" stop-opacity=".44"/><stop offset=".65" stop-color="#b7c3d4" stop-opacity=".14"/><stop offset="1" stop-color="#e4e9ff" stop-opacity=".025"/></linearGradient></defs>
 <rect width="100%" height="100%" fill="#000"/>

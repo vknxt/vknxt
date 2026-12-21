@@ -1,4 +1,5 @@
 import { writeFileSync } from 'node:fs'
+import { icon } from './tecnologias.mjs'
 
 const role = 'Full Stack Developer'
 const font = "Consolas,'Liberation Mono',monospace"
@@ -30,7 +31,8 @@ export function schedule(languages) {
 function typeLine(line, index, duration, cx, y, small) {
   const { text, color, title, count, typing, erase, start, end } = line
   const size = small ? 18 : 23
-  const gutter = title ? 0 : (small ? 22 : 27)
+  const imageSize = (small ? 22 : 28) + (text==='Batchfile' || text==='Dockerfile' ? 5 : 0)
+  const gutter = title ? 0 : imageSize + (small ? 9 : 12)
   const step = Math.min(size * .61, (small ? 324 : 570) / count)
   const width = fmt(step*count)
   const x = fmt(cx-(width-gutter)/2)
@@ -47,10 +49,7 @@ function typeLine(line, index, duration, cx, y, small) {
   if (start>0) show.push([start,1])
   show.push([end-.055,0],[duration,0])
   const clip = 'typing-'+index
-  const marker = title ? '' : `<g transform="translate(${x-gutter+5} ${y-size*.34})">
-    <circle r="9" fill="${color}" opacity=".18"/>
-    <circle r="5" fill="${color}" stroke="#fff" stroke-opacity=".32"/>
-  </g>`
+  const marker = title ? '' : icon(text,color,fmt(x-gutter+imageSize/2),fmt(y-size*.34),imageSize,'lang'+index)
   return `<g class="phrase" opacity="0">
   ${anim('opacity',show)}
   <clipPath id="${clip}"><rect x="${x-1}" y="${y-size}" width="0" height="${size+9}">

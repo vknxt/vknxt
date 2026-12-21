@@ -13,6 +13,6 @@
   </picture>
   <picture>
     <source media="(max-width: 580px)" srcset="assets/tecnologias-mobile.svg">
-    <img src="assets/tecnologias.svg" width="100%" alt="Java, Kotlin, JavaScript, HTML5, CSS3, VS Code, Git e GitHub">
+    <img src="assets/tecnologias.svg" width="100%" alt="Linguagens, ferramentas e bibliotecas detectadas nos repositórios públicos de VK">
   </picture>
 </div>

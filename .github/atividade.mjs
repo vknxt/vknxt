@@ -2,6 +2,7 @@
 import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import { writeHeaders } from './topo.mjs'
+import { repositoryTools, writeTechnologies } from './tecnologias.mjs'
 
 const query = `query($after: String) {
   user(login: "vknxt") {
@@ -14,13 +15,15 @@ const query = `query($after: String) {
     }
     repositories(first: 50, after: $after, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
       pageInfo { hasNextPage endCursor }
-      nodes { languages(first: 100, orderBy: { field: SIZE, direction: DESC }) {
+      nodes { nameWithOwner defaultBranchRef { target { oid } }
+        languages(first: 100, orderBy: { field: SIZE, direction: DESC }) {
         edges { size node { name color } }
       } }
     }
   }
 }`
 const languages = new Map()
+const tools = new Set()
 let after, collection
 do {
   const args = ['api', 'graphql', '-f', 'query=' + query]
@@ -30,6 +33,7 @@ do {
   collection = data.user.contributionsCollection
   const { nodes, pageInfo } = data.user.repositories
   for (const repo of nodes) {
+    for (const tool of repositoryTools(repo)) tools.add(tool)
     for (const { size, node } of repo.languages.edges) {
       const entry = languages.get(node.name) || { ...node, bytes: 0 }
       entry.bytes += size
@@ -261,4 +265,5 @@ ${out.join('\n')}
 report(false)
 report(true)
 writeHeaders(all)
+writeTechnologies(all, tools)
 console.log({ total, commits: collection.totalCommitContributions, active: active.length, longest, streak })

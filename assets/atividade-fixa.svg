@@ -428,6 +428,7 @@
 <rect x="863.9" y="529.5" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="863.9" y="545.3" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="863.9" y="561.1" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
+<rect x="863.9" y="576.8" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <path d="M44 641l832 0" stroke="#2a2a2a"/>
 <text x="44" y="689" fill="#fafafa" font-weight="bold" font-size="24" letter-spacing="-.6">Linguagens mais usadas</text>
 <g class="wheel">

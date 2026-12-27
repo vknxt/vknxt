@@ -134,21 +134,21 @@
 <rect x="201.7" y="529.5" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="201.7" y="545.3" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="201.7" y="561.1" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
-<rect x="201.7" y="576.8" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
+<rect x="201.7" y="576.8" width="12.1" height="12.1" rx="2.8" fill="#fff"/>
 <rect x="201.7" y="592.6" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="217.4" y="498.0" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="217.4" y="513.8" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
-<rect x="217.4" y="529.5" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
+<rect x="217.4" y="529.5" width="12.1" height="12.1" rx="2.8" fill="#888e96"/>
 <rect x="217.4" y="545.3" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="217.4" y="561.1" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
-<rect x="217.4" y="576.8" width="12.1" height="12.1" rx="2.8" fill="#fff"/>
+<rect x="217.4" y="576.8" width="12.1" height="12.1" rx="2.8" fill="#bdc1c8"/>
 <rect x="217.4" y="592.6" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="233.2" y="498.0" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="233.2" y="513.8" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
-<rect x="233.2" y="529.5" width="12.1" height="12.1" rx="2.8" fill="#888e96"/>
+<rect x="233.2" y="529.5" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="233.2" y="545.3" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="233.2" y="561.1" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
-<rect x="233.2" y="576.8" width="12.1" height="12.1" rx="2.8" fill="#bdc1c8"/>
+<rect x="233.2" y="576.8" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="233.2" y="592.6" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="249.0" y="498.0" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="249.0" y="513.8" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
@@ -417,19 +417,13 @@
 <rect x="832.3" y="576.8" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="832.3" y="592.6" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="848.1" y="498.0" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
-<rect x="848.1" y="513.8" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
+<rect x="848.1" y="513.8" width="12.1" height="12.1" rx="2.8" fill="#fff"/>
 <rect x="848.1" y="529.5" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="848.1" y="545.3" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="848.1" y="561.1" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="848.1" y="576.8" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="848.1" y="592.6" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <rect x="863.9" y="498.0" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
-<rect x="863.9" y="513.8" width="12.1" height="12.1" rx="2.8" fill="#fff"/>
-<rect x="863.9" y="529.5" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
-<rect x="863.9" y="545.3" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
-<rect x="863.9" y="561.1" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
-<rect x="863.9" y="576.8" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
-<rect x="863.9" y="592.6" width="12.1" height="12.1" rx="2.8" fill="#1c1e21"/>
 <path d="M44 641l832 0" stroke="#2a2a2a"/>
 <text x="44" y="689" fill="#fafafa" font-weight="bold" font-size="24" letter-spacing="-.6">Linguagens mais usadas</text>
 <g class="wheel">

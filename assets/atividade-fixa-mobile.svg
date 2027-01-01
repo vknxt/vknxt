@@ -20,32 +20,33 @@
 <path d="M22 289H398" stroke="#272a2e" stroke-dasharray="2 6"/>
 <path d="M22 254H398" stroke="#272a2e" stroke-dasharray="2 6"/>
 <path d="M22 219H398" stroke="#272a2e" stroke-dasharray="2 6"/>
-<path d="M41 324.0C51.1 324.0 58.9 324.0 69 324.0C79.1 324.0 86.9 324.0 97 324.0C107.4 324.0 115.6 219.0 126 219.0C136.1 219.0 143.9 324.0 154 324.0C164.1 324.0 171.9 324.0 182 324.0C192.1 324.0 199.9 324.0 210 324.0C220.1 324.0 227.9 324.0 238 324.0C248.1 324.0 255.9 324.0 266 324.0C276.4 324.0 284.6 324.0 295 324.0C305.1 324.0 312.9 324.0 323 324.0C333.1 324.0 340.9 324.0 351 324.0C361.1 324.0 368.9 260.4 379 260.4V324H41Z" fill="url(#area)"/>
-<path d="M41 324.0C51.1 324.0 58.9 324.0 69 324.0C79.1 324.0 86.9 324.0 97 324.0C107.4 324.0 115.6 219.0 126 219.0C136.1 219.0 143.9 324.0 154 324.0C164.1 324.0 171.9 324.0 182 324.0C192.1 324.0 199.9 324.0 210 324.0C220.1 324.0 227.9 324.0 238 324.0C248.1 324.0 255.9 324.0 266 324.0C276.4 324.0 284.6 324.0 295 324.0C305.1 324.0 312.9 324.0 323 324.0C333.1 324.0 340.9 324.0 351 324.0C361.1 324.0 368.9 260.4 379 260.4" stroke-linejoin="round" fill="none" stroke="#eef1f5" stroke-width="2.5"/>
+<path d="M41 324.0C50.4 324.0 57.6 324.0 67 324.0C76.4 324.0 83.6 324.0 93 324.0C102.4 324.0 109.6 219.0 119 219.0C128.4 219.0 135.6 324.0 145 324.0C154.4 324.0 161.6 324.0 171 324.0C180.4 324.0 187.6 324.0 197 324.0C206.4 324.0 213.6 324.0 223 324.0C232.4 324.0 239.6 324.0 249 324.0C258.4 324.0 265.6 324.0 275 324.0C284.4 324.0 291.6 324.0 301 324.0C310.4 324.0 317.6 324.0 327 324.0C336.4 324.0 343.6 260.4 353 260.4C362.4 260.4 369.6 324.0 379 324.0V324H41Z" fill="url(#area)"/>
+<path d="M41 324.0C50.4 324.0 57.6 324.0 67 324.0C76.4 324.0 83.6 324.0 93 324.0C102.4 324.0 109.6 219.0 119 219.0C128.4 219.0 135.6 324.0 145 324.0C154.4 324.0 161.6 324.0 171 324.0C180.4 324.0 187.6 324.0 197 324.0C206.4 324.0 213.6 324.0 223 324.0C232.4 324.0 239.6 324.0 249 324.0C258.4 324.0 265.6 324.0 275 324.0C284.4 324.0 291.6 324.0 301 324.0C310.4 324.0 317.6 324.0 327 324.0C336.4 324.0 343.6 260.4 353 260.4C362.4 260.4 369.6 324.0 379 324.0" stroke-linejoin="round" fill="none" stroke="#eef1f5" stroke-width="2.5"/>
 <circle cx="41" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
 <text x="41" y="353" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="middle">dez/25</text>
-<circle cx="69" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
-<circle cx="97" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
-<text x="97" y="353" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="middle">fev</text>
-<path d="M126 219V324" stroke="#dce5f1" stroke-opacity=".32" stroke-dasharray="2 4"/>
-<circle cx="126" cy="219" r="16" fill="url(#glow)"/><circle cx="126" cy="219" r="10" fill="#fff" opacity=".15"/><circle cx="126" cy="219" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>
-<text x="126" y="205" font-family="Consolas,'Liberation Mono',monospace" font-size="16" text-anchor="middle" fill="#ededef">33</text>
-<circle cx="154" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
-<text x="154" y="353" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="middle">abr</text>
-<circle cx="182" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
-<circle cx="210" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
-<text x="210" y="353" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="middle">jun</text>
-<circle cx="238" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
-<circle cx="266" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
-<text x="266" y="353" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="middle">ago</text>
-<circle cx="295" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
-<circle cx="323" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
-<text x="323" y="353" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="middle">out</text>
-<circle cx="351" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
-<path d="M379 260.3636363636364V324" stroke="#dce5f1" stroke-opacity=".32" stroke-dasharray="2 4"/>
-<circle cx="379" cy="260.3636363636364" r="16" fill="url(#glow)"/><circle cx="379" cy="260.3636363636364" r="10" fill="#fff" opacity=".15"/><circle cx="379" cy="260.3636363636364" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>
-<text x="379" y="246.36363636363637" font-family="Consolas,'Liberation Mono',monospace" font-size="16" text-anchor="middle" fill="#ededef">20</text>
-<text x="379" y="353" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="middle">dez/26</text>
+<circle cx="67" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
+<circle cx="93" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
+<text x="93" y="353" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="middle">fev</text>
+<path d="M119 219V324" stroke="#dce5f1" stroke-opacity=".32" stroke-dasharray="2 4"/>
+<circle cx="119" cy="219" r="16" fill="url(#glow)"/><circle cx="119" cy="219" r="10" fill="#fff" opacity=".15"/><circle cx="119" cy="219" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>
+<text x="119" y="205" font-family="Consolas,'Liberation Mono',monospace" font-size="16" text-anchor="middle" fill="#ededef">33</text>
+<circle cx="145" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
+<text x="145" y="353" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="middle">abr</text>
+<circle cx="171" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
+<circle cx="197" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
+<text x="197" y="353" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="middle">jun</text>
+<circle cx="223" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
+<circle cx="249" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
+<text x="249" y="353" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="middle">ago</text>
+<circle cx="275" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
+<circle cx="301" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
+<text x="301" y="353" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="middle">out</text>
+<circle cx="327" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
+<path d="M353 260.3636363636364V324" stroke="#dce5f1" stroke-opacity=".32" stroke-dasharray="2 4"/>
+<circle cx="353" cy="260.3636363636364" r="16" fill="url(#glow)"/><circle cx="353" cy="260.3636363636364" r="10" fill="#fff" opacity=".15"/><circle cx="353" cy="260.3636363636364" r="4.7" fill="#fff" stroke="#080808" stroke-width="1.7"/>
+<text x="353" y="246.36363636363637" font-family="Consolas,'Liberation Mono',monospace" font-size="16" text-anchor="middle" fill="#ededef">20</text>
+<circle cx="379" cy="324" r="3" stroke="#c4c7cc" stroke-width="1.4" fill="#090a0b"/>
+<text x="379" y="353" fill="#c1c5cb" font-size="14" font-weight="400" text-anchor="middle">jan/27</text>
 <text x="22" y="400" fill="#ededee" font-size="16" font-weight="600" text-anchor="start">Contribuições por dia</text>
 <text x="296" y="400" fill="#c1c5cb" font-size="13" font-weight="400" text-anchor="end">Menos</text>
 <text x="398" y="400" fill="#c1c5cb" font-size="13" font-weight="400" text-anchor="end">Mais</text>
@@ -422,6 +423,7 @@
 <rect x="392.5" y="433.3" width="5.5" height="5.5" rx="1.4" fill="#1c1e21"/>
 <rect x="392.5" y="440.4" width="5.5" height="5.5" rx="1.4" fill="#1c1e21"/>
 <rect x="392.5" y="447.5" width="5.5" height="5.5" rx="1.4" fill="#1c1e21"/>
+<rect x="392.5" y="454.6" width="5.5" height="5.5" rx="1.4" fill="#1c1e21"/>
 <path d="M22 491l376 0" stroke="#2a2a2a"/>
 <text x="22" y="531" fill="#fafafa" font-weight="bold" font-size="21" letter-spacing="-.6">Linguagens mais usadas</text>
 <g class="wheel">
